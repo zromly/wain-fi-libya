@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "$code.matches(/^[0-9]{6}$/)",
+        "$player": {
+          ".write": "$code.matches(/^[0-9]{6}$/) && $player.matches(/^[-_a-zA-Z0-9]{20}$/)",
+          ".validate": "newData.hasChildren(['name'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+          "host": { ".validate": "newData.isBoolean()" },
+          "off": { ".validate": "newData.isNumber()" },
+          "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100000" },
+          "total": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9200" },
+          "lock": { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 7" },
+          "cd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100000" },
+          "st": {
+            ".validate": "newData.hasChildren(['g','r','ids'])",
+            "g": { ".validate": "newData.isNumber()" },
+            "r": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8" },
+            "ids": { "$n": { ".validate": "$n.matches(/^[0-7]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 100" } },
+            "$x": { ".validate": false }
+          },
+          "$x": { ".validate": false }
+        }
+      }
+    }
+  }
+}

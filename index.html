@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>وين في ليبيا؟</title>
+<meta name="description" content="لعبة خرائط عن ليبيا: شوف الصورة، اقرأ التلميح، وحدد المكان على الخريطة. العب بروحك أو مع أصحابك في غرفة بكود."><meta property="og:title" content="وين في ليبيا؟"><meta property="og:description" content="لعبة خرائط عن ليبيا: شوف الصورة، اقرأ التلميح، وحدد المكان على الخريطة. العب بروحك أو مع أصحابك في غرفة بكود."><meta property="og:url" content="https://zromly.github.io/wain-fi-libya/"><meta property="og:image" content="https://zromly.github.io/wain-fi-libya/icon.png"><meta name="theme-color" content="#2a1710"><link rel="icon" href="logo.webp"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+<style>
+:root{--sea:#0f3a4a;--sea2:#17556a;--sand:#ecc77f;--rust:#a8431f;--palm:#2f6b4f;--paper:#fbf8f1;--ink:#2a1710;--glass:rgba(34,18,11,.8)}
+*{box-sizing:border-box}html{background:var(--ink)}body{margin:0;color:var(--paper);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:16px}
+h1{font-size:2.6rem;line-height:1.15;margin:8px 0;font-weight:900}
+.post{background:var(--paper);color:#24201a;padding:10px;border-radius:6px;border:2px dashed var(--sand);margin:12px 0}
+.post svg,.post img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:4px;background:#e3d5bd}
+.post p{margin:10px 4px 2px;font-size:1.15rem;font-weight:700}
+#map{width:100%;height:auto;background:var(--sea2);border-radius:10px;touch-action:manipulation;cursor:crosshair}
+button,input{font:inherit;border-radius:8px;border:0;padding:12px 18px}
+button{background:var(--rust);color:#fff;font-weight:700;cursor:pointer}
+button.alt{background:var(--sand);color:var(--ink)}
+input{width:100%;margin-bottom:10px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+#bar{height:8px;background:#5a3b2a;border-radius:4px;overflow:hidden}#time{height:100%;background:var(--sand)}
+#status{display:flex;justify-content:space-between;margin:6px 0;font-weight:700}
+#album{display:grid;grid-template-columns:1fr 1fr;gap:8px}#album .post{margin:0}#album p{font-size:.9rem}
+#nb text{fill:#e0eff3;font-size:8.5px;font-weight:700;text-anchor:middle;pointer-events:none}#nb .sea{fill:#b5dbe6;font-style:italic}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boards h4{margin:0}.boards ol{margin:6px 0;padding-inline-start:22px;overflow-wrap:anywhere}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.playing h1{font-size:1.5rem;margin:0}
+#fact{margin:8px 0 14px;line-height:1.6}#fact:empty{display:none}#res{font-weight:700;margin:12px 0 4px}
+#dare,#versus{background:var(--sand);color:var(--ink);border-radius:10px;padding:14px;margin:12px 0;font-weight:700}#dare p{margin:0 0 10px}
+#rank{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--sand);margin:4px 0}#score{margin:0 0 12px}
+#wa,.walink{flex:1;text-align:center;background:#1e7d46;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px}
+#link{direction:ltr;margin:10px 0 0}#said{min-height:1.5em;margin:6px 0}
+.drop{animation:drop .35s cubic-bezier(.5,0,.8,.5)}.late{animation:show .25s .35s both}
+@keyframes drop{from{transform:translateY(-45px);opacity:0}}@keyframes show{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.drop,.late{animation:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(rgba(38,18,28,.62),rgba(38,18,28,0) 34%),url(theatre.jpg) center/cover}
+h1,#rank{font-family:"Aref Ruqaa","Noto Naskh Arabic",serif;font-weight:700;line-height:1.3;font-size:3.6rem}
+h1{margin:0}.playing h1{font-size:2rem}
+h1{text-shadow:0 2px 14px rgba(38,18,28,.7)}
+section,.lb{background:var(--glass);border-radius:14px;padding:14px;margin:12px 0}
+section>:first-child,.lb>:first-child{margin-top:0}
+#start{margin-top:calc(66vh - 90px);margin-top:calc(66svh - 90px)}#start:has(#dare:not([hidden])){margin-top:26vh;margin-top:26svh}
+[hidden]{display:none!important}
+button:disabled{opacity:.5;cursor:default}.tools{display:flex;gap:8px;flex:none}.tools button{background:var(--glass);font-size:.85rem;padding:10px 12px;min-height:44px}
+button,#wa{transition:transform .12s,filter .12s}@media(hover:hover){button:hover,#wa:hover{filter:brightness(1.12)}}button:active,#wa:active{transform:scale(.96);filter:brightness(.88)}
+#clock{display:flex;align-items:center;gap:10px}#bar{flex:1}#secs{font-weight:700;min-width:3.2em;text-align:end}
+.hurry #time{background:#ff9166}.hurry #secs{color:#ff9166;font-size:1.25rem;line-height:1}
+#marks text{font-size:9px;font-weight:700;text-anchor:middle;fill:var(--ink);stroke:var(--paper);stroke-width:2.5;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+#cur{display:none;pointer-events:none}#map.keys:focus #cur{display:block}
+#res b{background:var(--sand);color:var(--ink);border-radius:6px;padding:1px 10px;margin-inline-end:4px}#res b.far{background:#f3d3c6}#res b.near{background:#bfe5c9}
+.playing .lb{display:none}.boards ol:empty::after{content:"ما فيش نتايج لسا";opacity:.85}.boards ol:empty{padding:0}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padding:20px;width:min(340px,calc(100vw - 32px))}dialog::backdrop{background:rgba(34,18,11,.75)}dialog p{margin:0 0 16px;font-weight:700;font-size:1.1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:700px){#start{margin-top:calc(60svh - 90px)}}
+@media(max-height:500px){#start,#start:has(#dare:not([hidden])){margin-top:12px}}
+@media(orientation:landscape) and (min-width:640px){
+.playing main{max-width:1180px;padding-block:10px}
+#game{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:18px;margin:8px 0 0}
+#game>*{grid-column:1}#map{grid-column:2;grid-row:1/-1;width:auto;height:min(calc(100svh - 100px),620px);max-width:56vw}
+#game .post{align-self:start}#next{justify-self:start;align-self:start}}
+@media(orientation:landscape) and (min-width:640px) and (max-height:500px){#game .post{padding:6px;margin:8px 0}#game .post svg,#game .post img{max-height:calc(100svh - 240px)}#game.done .post{display:none}}
+@media(prefers-reduced-motion:reduce){button,#wa{transition:none}button:active,#wa:active{transform:none}}
+#credits{margin-top:14px;font-size:.85rem}#credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}#credits summary::before{content:"+";margin-inline-end:8px}#credits[open] summary::before{content:"−"}#credits ul{margin:0;padding-inline-start:18px;line-height:1.7}#credits a{color:var(--sand)}
+.top{align-items:flex-start}.playing .top{align-items:center}h1{line-height:0}h1 img{display:block;width:clamp(120px,24svh,190px);height:auto;filter:drop-shadow(0 3px 8px rgba(38,18,28,.5))}.playing h1{line-height:0}.playing h1 img{width:56px}
+@media(max-height:500px){h1 img{width:96px}.playing h1 img{width:44px}}
+#start{margin-top:max(12px,calc(60svh - 60px - clamp(120px,24svh,190px)))}
+#start:has(#dare:not([hidden])){margin-top:max(12px,calc(26svh - 110px))}main:has(#end:not([hidden])) h1 img{width:96px}
+@media(max-height:500px){#start,#start:has(#dare:not([hidden])){margin-top:12px}}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--sand);color:var(--sand)}
+#party{border-top:1px solid rgba(236,199,127,.35);margin-top:14px;padding-top:12px}#party p{margin:0 0 8px;font-weight:700}
+#joinbox{margin-top:12px}#joinbox .row{align-items:stretch}#code{flex:2;min-width:0;margin:0;direction:ltr;text-align:center;font-weight:700;letter-spacing:.25em;font-size:1.2rem}#joinbox button{flex:1}
+#party #partymsg{margin:10px 0 0;font-weight:400}#partymsg:empty,#livenote:empty{display:none}
+#bigcode{direction:ltr;text-align:center;font-size:3rem;font-weight:700;letter-spacing:.12em;line-height:1.2;color:var(--sand);margin:4px 0 12px}
+#lobbynote{font-weight:700;font-size:1.1rem;min-height:1.6em}#lobby h2{margin:0 0 4px;font-size:1.1rem}
+.people{list-style:none;margin:10px 0;padding:0}.people li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;overflow-wrap:anywhere}.people li:nth-child(odd){background:rgba(251,248,241,.09)}.people .me{color:var(--sand);font-weight:700}.people .gone{opacity:.65}
+#livenote{margin:6px 0;font-weight:700;color:var(--sand)}#place{font-size:1.25rem;font-weight:700;margin:0 0 8px}
+#start{margin-top:max(12px,calc(60svh - 150px - clamp(120px,24svh,190px)))}
+@media(max-height:500px){#start,#start:has(#dare:not([hidden])){margin-top:12px}}
+</style></head><body><main>
+<div class="top"><h1><img src="logo.webp" width="600" height="603" alt="وين في ليبيا؟"></h1><div class="tools"><button id="exit" hidden>خروج</button><button id="mute"></button></div></div>
+<dialog id="leave" aria-labelledby="leavetext"><p id="leavetext"></p><div class="row"><button id="stay">كمّل اللعب</button><button id="quit" class="alt">اخرج</button></div></dialog>
+<section id="start"><p>شوف البطاقة، اقرأ التلميح، وحدد المكان على الخريطة.</p>
+<label for="name">اسم اللاعب</label><input id="name" maxlength="20">
+<div id="dare" hidden><p id="daretext"></p><div class="row"><button id="accept">اقبل التحدي</button></div></div>
+<div class="row"><button id="easy">رحلة هادية</button><button id="hard" class="alt">تحدي 15 ثانية</button></div>
+<div id="party"><p>العب مع أصحابك في نفس الوقت</p><div class="row"><button id="mkroom" class="ghost">اعمل غرفة</button><button id="openjoin" class="ghost" aria-expanded="false" aria-controls="joinbox">انضم بكود</button></div>
+<form id="joinbox" hidden><label for="code">كود الغرفة، ستة أرقام</label><div class="row"><input id="code" inputmode="numeric" autocomplete="off" maxlength="9"><button>انضم</button></div></form><p id="partymsg" role="status"></p></div></section>
+<section id="lobby" hidden><h2>كود الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">ابعت الكود في الواتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
+<p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدا توا</button><button id="hold" class="alt">استنى شوية</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
+<section id="game" hidden><div id="status"><span id="count"></span><span id="pts"></span></div><div id="clock"><div id="bar"><div id="time"></div></div><span id="secs"></span></div>
+<div class="post"><div id="pic"></div><p id="clue"></p></div>
+<svg id="map" viewBox="-10 -4 190 160" tabindex="0" role="application" aria-label="خريطة ليبيا التقريبية. حرّك المؤشر بالأسهم، ومع Shift يتحرك أسرع، واضغط Enter لتحديد المكان"><polygon id="land" fill="#ecc77f" stroke="#fbf8f1" stroke-width=".8"/><g id="nb"><text class="sea" x="92" y="12">البحر المتوسط</text><text x="9" y="9">تونس</text><text transform="translate(0 62) rotate(-90)">الجزائر</text><text x="32" y="120">النيجر</text><text x="92" y="136">تشاد</text><text x="166" y="151">السودان</text><text transform="translate(174 70) rotate(90)">مصر</text></g><g id="marks"></g><g id="cur"><circle r="5" fill="none" stroke="#2a1710" stroke-width="1.6"/><path d="M-9 0h6M3 0h6M0-9v6M0 3v6" stroke="#2a1710" stroke-width="1.6"/></g></svg><p id="pos" class="sr" aria-live="polite"></p>
+<div aria-live="polite"><p id="res"></p><p id="fact"></p><div aria-live="off"><p id="livenote"></p><ol class="people" id="standings" hidden></ol></div></div><button id="next" hidden>المكان التالي</button></section>
+<section id="end" hidden><p id="rank"></p><h2 id="score"></h2><p id="versus" hidden></p>
+<div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة ثانية</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
+<div id="sharebox"><p>تحدى صاحبك بنفس الأماكن الثمانية:</p><div class="row"><a id="wa" target="_blank" rel="noopener">ابعت في الواتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات اللي مريت بيها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
+<div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة وسجّل اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادية</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
+<details id="credits"><summary>مصادر الصور ورخصها</summary><p>الصور مقصوصة ومعدّلة المقاس.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
+const P=(lo,la)=>[(lo-8.5)*10,(34-la)*10];
+const O=[[11.5,33.17],[13.2,32.9],[15.2,32.4],[15.7,31.4],[18,30.8],[19,30.3],[20.1,30.9],[20,32.1],[21,32.8],[22,32.95],[23.1,32.2],[25,31.9],[25,20],[24,20],[24,19.5],[16,23.45],[15,23],[13.5,23.2],[12,23.5],[11.5,24.2],[10.2,24.6],[9.9,25.6],[9.4,26.2],[10,27],[9.7,28],[9.9,29],[9.3,30.1],[10.2,30.7],[10.1,31.4],[11.5,32.4]];
+// رابط التحدي يحفظ ترتيب الأماكن في هذه القائمة: أضف الجديد في الآخر ولا تغيّر الترتيب.
+const L=[
+["طرابلس","فيها السرايا الحمراء",13.19,32.89,"fort","قوس ماركوس أوريليوس الروماني، من القرن الثاني الميلادي، مازال واقف قرب المدينة القديمة."],
+["بنغازي","أكبر مدن الشرق",20.07,32.12,"city","عرفها الإغريق باسم يوسبريدس، وبعدها تسمت برنيق."],
+["غدامس","لؤلؤة الصحراء ببيوتها البيضاء",9.5,30.13,"white","شوارع مدينتها القديمة مسقوفة تحمي من الشمس، وهي في قائمة التراث العالمي من سنة 1986."],
+["لبدة الكبرى","ولد فيها الإمبراطور سيبتيموس سيفيروس",14.29,32.64,"arch","من أكمل المدن الرومانية الباقية، وهي في قائمة التراث العالمي من سنة 1982."],
+["صبراتة","مشهورة بمسرحها الروماني على البحر",12.49,32.8,"theatre","واجهة مسرحها فيها ثلاثة طوابق من الأعمدة."],
+["شحات","فيها آثار قورينا الإغريقية",21.86,32.82,"columns","أسسها إغريق جوا من جزيرة ثيرا، سانتوريني اليوم، في القرن السابع قبل الميلاد."],
+["سوسة","ميناء قورينا القديم، أبولونيا",21.97,32.9,"columns","جزء من مينائها القديم توا غارق تحت البحر."],
+["طلميثة","بطوليمايس الأثرية على الساحل الشرقي",20.95,32.71,"columns","اسمها جاي من البطالمة، وتحت ساحتها صهاريج قديمة كبيرة لتخزين المية."],
+["غات","قريبة من جبال أكاكوس ونقوشها",10.18,24.96,"rocks","رسومات ونقوش أكاكوس القريبة منها عمرها آلاف السنين، وهي في قائمة التراث العالمي من سنة 1985."],
+["الكفرة","واحات في أقصى الجنوب الشرقي",23.31,24.18,"oasis","مزارعها المروية بالرش المحوري تبان من الفضاء كدوائر خضراء وسط الصحراء."],
+["سبها","أكبر مدن فزان",14.43,27.04,"fort","قلعتها فوق تلة تطل على المدينة."],
+["واو الناموس","فوهة بركان حولها بحيرات",17.75,24.92,"volcano","اسمها جاي من الناموس اللي يكثر حول بحيراتها، ورمادها الأسود يبان من الفضاء."],
+["قبرعون","بحيرة وسط رمال أوباري",13.5,26.8,"oasis","ميتها مالحة هلبة، لدرجة إنك تطفو فيها بسهولة."],
+["جرمة","عاصمة حضارة الجرمنت",13.06,26.55,"rocks","الجرمنت حفروا قنوات تحت الأرض، اسمها الفقّارات، باش يوصلوا المية لمزارعهم."],
+["نالوت","فيها قصر قديم لتخزين الحبوب",10.98,31.87,"qasr","قصرها كان مخزن جماعي: كل عيلة تخزن حبوبها وزيتها في غرفة."],
+["كاباو","قصرها من أشهر قصور التخزين في جبل نفوسة",11.33,31.85,"qasr","غرف قصرها مبنية فوق بعضها حول ساحة في الوسط."],
+["غريان","معروفة بالفخار وبيوت الحفر",13.02,32.17,"pot","بيوت الحفر محفورة تحت الأرض، باردة في الصيف ودافية في الشتا."],
+["طبرق","ميناء في أقصى الشرق قرب مصر",23.96,32.08,"city","حصارها في الحرب العالمية الثانية سنة 1941 استمر أكثر من سبعة شهور."],
+["درنة","مدينة الوادي والشلال في الجبل الأخضر",22.64,32.76,"falls","معروفة بالياسمين والزهر."],
+["مصراتة","مدينة تجارية وصناعية على الساحل الغربي",15.09,32.38,"city","فيها مجمع الحديد والصلب، من أكبر المصانع في البلاد."],
+["سرت","في منتصف الساحل تقريباً",16.59,31.21,"city","خليج سرت عرفه الرومان باسم سيرتس الكبير."],
+["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركز للحركة السنوسية في القرن التاسع عشر، وفيها تولد الملك إدريس."]];
+// صور حقيقية: رقم المكان في L، والملف photos/<رقم>.jpg، ومعاها [المصوّر، الرخصة، رابط الرخصة، صفحة الصورة]. اللي ما عندهاش صورة تطلع برسمتها.
+const PHOTOS={
+0:["Abdulaziz alkeelani", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Red_Castle_of_Tripoli.jpg"],
+1:["محمد ابوبكر المعداني", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:%D9%83%D9%88%D8%B1%D9%86%D9%8A%D8%B4_%D8%A8%D9%86%D8%BA%D8%A7%D8%B2%D9%8A.jpg"],
+2:["Mohamed alazrak", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ghadames_Old_city_from_the_air_other_side.jpg"],
+3:["Luca Galuzzi", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5", "https://commons.wikimedia.org/wiki/File:Libya_5458_Leptis_Magna_Luca_Galuzzi_2007.jpg"],
+4:["Bob Scheele", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Libyen_-_Sabratha.jpg"],
+5:["David Holt", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Temple_of_Zeus_Cyrene.jpg"],
+6:["Maher27777", "Public domain", "", "https://commons.wikimedia.org/wiki/File:Apollonia_ruins_1.jpg"],
+7:["David Stanley", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Ptolemais_%285283376622%29.jpg"],
+8:["Franzfoto", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Ghat_-_Festung_Koukemen%2C_im_fr%C3%BChen_20._Jahrh._von_Italienern_erbaut.jpg"],
+9:["flickr.com/photos/87913776@N00", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Libyan_pivot_irrigation_460142568_02e969004a_o.jpg"],
+10:["أرسلها صاحب اللعبة", "", "", ""],
+11:["Rolfcosar", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Wau-en-Namus-1.jpg"],
+12:["David Stanley", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Lake_Gaberoun_%285282881127%29.jpg"],
+13:["Franzfoto", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Garma_%28Garama%29_-_Ruinen_der_antiken_Stadt_Garama.jpg"],
+14:["slsphotolibrary", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Jebel_Nafusa_6.jpg"],
+15:["أرسلها صاحب اللعبة", "", "", ""],
+16:["Klaus-Norbert", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Troglodyten_Gharyan_Libyen.JPG"],
+17:["أرسلها صاحب اللعبة", "", "", ""],
+18:["Maherlink", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%B8%D8%B1_%D8%B9%D8%A7%D9%85_%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%AF%D8%B1%D9%86%D8%A9.jpg"],
+19:["أرسلها صاحب اللعبة", "", "", ""],
+20:["أرسلها صاحب اللعبة", "", "", ""],
+21:["أرسلها صاحب اللعبة", "", "", ""]};
+const $=id=>document.getElementById(id);
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const G=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const palm=(x,y)=>R(x,y,4,34,"#6b4a2b")+G(`M${x+2} ${y}q-22-10-28 8q16-8 28-4q-10 8-10 18q8-14 12-16q10 2 14 16q2-14-10-20q14-4 24 6q-8-20-30-8z`,"#2f6b4f");
+const many=(n,f)=>[...Array(n).keys()].map(f).join("");
+const art={
+fort:()=>G("M50 120V60h20v-10h12v10h16V42h50v18h30v-8h14v8h18v60z","#a8431f")+many(6,i=>R(62+i*26,82,8,14,"#3b1c10")),
+city:()=>many(9,i=>R(20+i*31,70+(i*37)%35,24,60,i%2?"#fbf8f1":"#d9a066"))+R(0,118,320,22,"#17556a"),
+white:()=>many(6,i=>R(25+i*46,66+(i%2)*14,44,60,"#fffdf6")+G(`M${25+i*46} ${66+(i%2)*14}l6-10 6 10M${57+i*46} ${66+(i%2)*14}l6-10 6 10`,"#fffdf6")+R(40+i*46,100,12,22,"#2f6b4f"))+palm(290,80),
+arch:()=>G("M80 122V40h160v82h-34V92a46 40 0 0 0-92 0v30z","#d9b27c")+R(74,32,172,10,"#b98d58")+R(90,48,140,5,"#b98d58"),
+theatre:()=>many(4,i=>`<path d="M${40+i*22} 124a${120-i*22} ${70-i*13} 0 0 1 ${240-i*44} 0" fill="none" stroke="${i%2?"#b98d58":"#e8cfa0"}" stroke-width="12"/>`)+many(7,i=>R(94+i*21,92,6,32,"#fbf8f1"))+R(90,86,140,7,"#fbf8f1"),
+columns:()=>many(5,i=>R(62+i*44,48+(i==3?30:0),16,76-(i==3?30:0),"#f1e3c4")+R(58+i*44,44+(i==3?30:0),24,8,"#d9b27c"))+R(56,36,110,9,"#d9b27c")+R(40,122,240,8,"#b98d58"),
+rocks:()=>G("M20 126L40 60l20-8 14 40 18-66 22 6 8 68 40-10 22-46 26 4 10 40 30-30 40 68z","#8c3b22")+C(108,76,3,"#f1e3c4")+G("M104 100l10-12 8 12M160 108h18l6-10","#f1e3c4"),
+oasis:()=>`<ellipse cx="165" cy="114" rx="90" ry="16" fill="#2d8fa3"/>`+palm(70,62)+palm(100,76)+palm(245,68),
+volcano:()=>G("M20 128L110 58h100l90 70z","#3a2b26")+`<ellipse cx="160" cy="60" rx="50" ry="10" fill="#6b4a3a"/><ellipse cx="80" cy="124" rx="34" ry="8" fill="#2d8fa3"/><ellipse cx="245" cy="126" rx="38" ry="8" fill="#2d8fa3"/>`,
+qasr:()=>R(60,36,200,90,"#c98d55")+many(18,i=>`<path d="M${74+(i%6)*31} ${66+((i/6)|0)*22}v-9a8 8 0 0 1 16 0v9z" fill="#4a2a16"/>`),
+pot:()=>G("M130 40h60l-8 16c34 14 42 50 6 70h-56c-36-20-28-56 6-70z","#a8431f")+R(118,86,84,6,"#ecc77f")+many(6,i=>C(128+i*13,102,3,"#fbf8f1")),
+falls:()=>G("M0 50h130l20 80H0zM320 50H190l-20 80h150z","#2f6b4f")+G("M132 50h56l-10 80h-36z","#bfe6ee")+R(0,120,320,20,"#2d8fa3")};
+const card=t=>`<svg viewBox="0 0 320 140" aria-hidden="true">${R(0,0,320,140,"#bfe0ea")}${C(278,30,18,"#f3b23c")}${G("M0 118q80-18 160-6t160-4v32H0z","#ecc77f")}${art[t]()}</svg>`;
+const picture=l=>{const n=L.indexOf(l);return PHOTOS[n]?`<img src="photos/${n}.jpg" width="800" height="350" alt="صورة المكان المطلوب">`:card(l[4])};
+$("credlist").replaceChildren(...Object.entries(PHOTOS).map(([n,[artist,lic,licurl,page]])=>{const li=document.createElement("li"),a=(t,h)=>{const e=document.createElement(h?"a":"span");e.textContent=t;if(h){e.href=h;e.target="_blank";e.rel="noopener"}return e};li.append(a(L[n][0],page),"، ",a(artist));if(lic)li.append("، ",a(lic,licurl));return li}));
+$("land").setAttribute("points",O.map(p=>P(...p).join()).join(" "));
+const HOME="https://zromly.github.io/wain-fi-libya/"; // عنوان اللعبة المنشورة
+const RANKS=[[.85,"ولد بلاد"],[.65,"دليل صحراء"],[.35,"رحّال"],[0,"ضيف"]];
+let q=[],i=0,total=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
+try{muted=localStorage.getItem("muted")==="1"}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("lb2"));
+if(saved)boards=saved;else for(const[n,p]of JSON.parse(localStorage.getItem("lb"))||[]){const h=n.endsWith(" (تحدي)");boards[h?"hard":"easy"].push([h?n.slice(0,-7):n,p])}}catch(e){}
+
+// الصوت: نغمات مولّدة، بدون ملفات
+let audio;
+function tone(notes,type="sine",vol=.12){if(muted)return;try{audio=audio||new AudioContext();audio.resume();
+for(const[f,at,len]of notes){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}}catch(e){}}
+const sound={near:()=>tone([[180,.3,.08],[523,.4,.15],[659,.5,.15],[784,.6,.3]]),mid:()=>tone([[180,.3,.08],[440,.4,.15],[523,.5,.25]]),far:()=>tone([[180,.3,.08],[260,.4,.2],[196,.55,.35]]),late:()=>tone([[220,0,.2],[165,.2,.4]],"triangle"),tick:()=>tone([[880,0,.05]],"square",.03),end:()=>tone([[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]])};
+function showMute(){$("mute").textContent=muted?"شغّل الصوت":"اكتم الصوت"}
+
+// رابط التحدي: ‎#c1-e-0102030405060708-7944‎ = النسخة، الوضع، أرقام الأماكن، النتيجة
+const MAX=h=>h?9200:8000;
+function readDare(){const m=/^#c1-([eh])-(\d{16})-(\d{1,4})$/.exec(location.hash);if(!m)return null;
+const ids=m[2].match(/../g).map(Number),score=+m[3],h=m[1]==="h";
+return new Set(ids).size===8&&ids.every(n=>n<L.length)&&score<=MAX(h)?{hard:h,ids,score}:null}
+function dareBase(){let base=HOME;try{if(self===top&&/^https?:$/.test(location.protocol))base=location.origin+location.pathname}catch(e){}return base}
+function dareLink(){return dareBase()+"#c1-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
+const mode=h=>h?"تحدي 15 ثانية":"رحلة هادية";
+function showDare(){dare=readDare();$("dare").hidden=!dare;if(dare)$("daretext").textContent="صاحبك تحداك! جاب "+dare.score+" نقطة في وضع «"+mode(dare.hard)+"». تقدر تغلبه في نفس الأماكن؟"}
+
+function show(name){screen=name;for(const k of["start","lobby","game","end"])$(k).hidden=k!==name;document.body.classList.toggle("playing",name==="game");$("exit").hidden=name!=="game";if(name!=="game"&&$("leave").open)$("leave").close()}
+function draw(){const empty=!boards.easy.length&&!boards.hard.length;$("none").hidden=!empty;$("boards").hidden=empty;for(const k in boards)$("board-"+k).replaceChildren(...boards[k].map(b=>{const l=document.createElement("li");l.textContent=b[0]+": "+b[1];return l}))}
+function ask(){done=false;clearInterval(timer);$("count").textContent="مكان "+(i+1)+" من 8";$("pts").textContent=total+" نقطة";$("pic").innerHTML=picture(q[i]);if(i<7&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="المس الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<7?"المكان التالي":"شوف النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
+if(hard&&!live){left=150;clock();timer=setInterval(()=>{left--;clock();if(left<=0)answer(null);else if(left<=50&&left%10===0)sound.tick()},100)}}
+function clock(){$("time").style.width=left/1.5+"%";$("secs").textContent=Math.ceil(left/10)+" ث";$("clock").classList.toggle("hurry",left<=50)}
+const pinAt=p=>`<g class="drop"><path transform="translate(${p.x} ${p.y})" d="M0 0C-1.5-4-4-5.500-4-8.500a4 4 0 0 1 8 0C4-5.500 1.500-4 0 0z" fill="#a8431f" stroke="#fff" stroke-width=".6"/><circle cx="${p.x}" cy="${p.y-8.5}" r="1.400" fill="#fff"/></g>`;
+function answer(p){if(done)return;if(live&&!live.open)return lockPick(p);done=true;clearInterval(timer);const[n,,lo,la,,fact]=q[i],[x,y]=P(lo,la);let s=0,word="انتهى الوقت",cls="far",msg="";
+let m=`<circle ${p?'class="late"':""} cx="${x}" cy="${y}" r="3" fill="#1e7d46" stroke="#fff"/>`;
+if(p){const km=Math.round(Math.hypot((p.x/10+8.5-lo)*98,(34-p.y/10-la)*111));s=Math.max(0,1000-km*2);if(hard)s+=Math.round(left*s/1000);msg="بعدت تقريباً "+km+" كم، ";cls=km<=60?"near":km<=250?"mid":"far";word={near:"ممتاز!",mid:"قريب",far:"بعيد"}[cls];sound[cls]();
+m=`<line class="late" x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}" stroke="#0f3a4a" stroke-dasharray="2"/>`+m+pinAt(p)}else sound.late();
+total+=s;$("marks").innerHTML=m;label(n,x,y,p);$("game").classList.add("done");$("pts").textContent=total+" نقطة";const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);$("fact").textContent=fact;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
+// اسم المكان جنب النقطة: أول موضع داخل الخريطة ما يغطيش الدبوس
+function label(n,x,y,p){const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.textContent=n;if(p)t.setAttribute("class","late");$("marks").append(t);
+const w=t.getBBox().width/2+1.5,spots=[[x,y+12],[x,y-6],[x+w+5,y+3],[x-w-5,y+3]];
+const free=([cx,cy])=>cx-w>-10&&cx+w<180&&cy<153&&cy-9>-4&&!(p&&cx-w<p.x+5&&cx+w>p.x-5&&cy-10<p.y+1&&cy+3>p.y-13.5);
+const[cx,cy]=spots.find(free)||spots[0];t.setAttribute("x",cx);t.setAttribute("y",cy)}
+// اللعب بلوحة المفاتيح
+let keys=false,cur={x:80,y:70};
+function focusMap(){$("map").classList.add("keys");moveCur(0,0);$("map").focus({preventScroll:true})}
+function moveCur(dx,dy){cur={x:Math.min(178,Math.max(-8,cur.x+dx)),y:Math.min(154,Math.max(-2,cur.y+dy))};$("cur").setAttribute("transform",`translate(${cur.x} ${cur.y})`)}
+function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,8);i=total=0;show("game");ask();scrollTo(0,0)}
+function finish(){
+// جولات التحدي ما تدخلش لوحة الترتيب، لأن أماكنها معروفة وممكن تتعاود
+if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb2",JSON.stringify(boards))}catch(e){}draw()}
+sound.end();results();scrollTo(0,0)}
+function results(){const rank=RANKS.find(r=>total>=r[0]*MAX(hard))[1];
+$("rank").textContent=rank;$("score").textContent="مجموعك "+total+" نقطة";
+$("liveend").hidden=!live;$("sharebox").hidden=$("againrow").hidden=!!live;$("versus").hidden=!playingDare;if(playingDare){const d=total-playingDare.score;$("versus").textContent=(d>0?"غلبت صاحبك بفرق "+d+" نقطة!":d<0?"صاحبك غلبك بفرق "+-d+" نقطة.":"تعادل! نفس نتيجة صاحبك.")+" نتيجته "+playingDare.score+"."}
+$("wa").href="https://wa.me/?text="+encodeURIComponent(message(rank));$("said").textContent="";$("link").hidden=true;$("link").value=message(rank);
+$("album").innerHTML=q.map(l=>`<div class="post">${picture(l).replace("صورة المكان المطلوب",l[0])}<p>${l[0]}</p></div>`).join("");show("end")}
+const message=rank=>"جبت "+total+" نقطة في لعبة «وين في ليبيا؟» ولقبي «"+rank+"». تقدر تغلبني في نفس الأماكن؟ "+dareLink();
+
+$("easy").onclick=()=>start(false);$("hard").onclick=()=>start(true);$("accept").onclick=()=>start(dare.hard,dare);
+$("map").onclick=e=>answer(new DOMPoint(e.clientX,e.clientY).matrixTransform($("map").getScreenCTM().inverse()));
+$("map").onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],k=e.shiftKey?8:2;
+if(d&&!done){e.preventDefault();$("map").classList.add("keys");moveCur(d[0]*k,d[1]*k);$("pos").textContent="عرض "+(34-cur.y/10).toFixed(1)+"، طول "+(cur.x/10+8.5).toFixed(1)}
+else if((e.key==="Enter"||e.key===" ")&&!e.repeat&&!done){e.preventDefault();$("map").classList.contains("keys")?answer({...cur}):focusMap()}};
+addEventListener("keydown",e=>{if(["Tab","Enter"," "].includes(e.key)||e.key.startsWith("Arrow"))keys=true},true);
+addEventListener("pointerdown",()=>{keys=false;$("map").classList.remove("keys")},true);
+$("exit").onclick=()=>{$("leavetext").textContent=live?"تبي تخرج من الغرفة؟ أصحابك يكمّلوا بلاش بيك.":"تبي تخرج من الجولة؟ نقاطها ما تنحسبش.";$("leave").showModal()};$("stay").onclick=()=>$("leave").close();
+$("quit").onclick=()=>{leaveRoom();clearInterval(timer);done=true;show("start");scrollTo(0,0)};
+$("next").onclick=()=>{if(++i<8)ask();else finish()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").value);$("said").textContent="انسخت الرسالة، الصقها وين تبي."}catch(e){$("link").hidden=false;$("link").focus();$("link").select();$("said").textContent="انسخ الرسالة من هنا:"}};
+$("mute").onclick=()=>{muted=!muted;try{localStorage.setItem("muted",muted?"1":"0")}catch(e){}showMute();sound.mid()};
+$("again").onclick=()=>{if(location.hash)location.hash="";showDare();show("start");scrollTo(0,0)};
+addEventListener("hashchange",()=>{if(live)return;showCode();showDare();if(dare){clearInterval(timer);show("start")}});
+
+// ===== الغرف =====
+// كل تلفون ينشر حالته (presence) في غرفة اسمها من الكود. المضيف ينشر الأماكن ولحظة البداية،
+// وبعدها كل تلفون يمشي بنفس التوقيت من عنده: 15 ثانية لعب، 5 ثواني للنتيجة، وبعدها المكان الجاي.
+const ROUND=15000,REVEAL=5000,CYCLE=ROUND+REVEAL,LOBBY=10000;
+let live=null,connecting=false;
+const digits=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"").slice(0,6);
+const sleep=ms=>new Promise(f=>setTimeout(f,ms));
+const MSG={off:"ما قدرناش نتصلوا بخدمة الغرف. تأكد من النت وجرّب مرة ثانية. تقدر تلعب بروحك عادي.",none:"ما لقيناش غرفة بالكود هذا. تأكد من الأرقام، وإن المضيف مزال فاتح الغرفة.",code:"الكود لازم يكون ستة أرقام.",net:"صارت مشكلة في الاتصال. جرّب مرة ثانية."};
+const say=t=>$("partymsg").textContent=t;
+const send=patch=>live&&live.ch.presence(patch).catch(()=>{});
+const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=8&&Array.isArray(t.ids)&&t.ids.length===8&&new Set(t.ids).size===8&&t.ids.every(n=>Number.isInteger(n)&&n>=0&&n<L.length);
+
+async function enterRoom(host,code){if(connecting||live)return;if(!host&&code.length!==6)return say(MSG.code);
+connecting=true;say("نتصلوا بالغرفة...");let ch;try{
+const room=await Promise.race([Promise.resolve(window.libyaRoom||window.claude?.use?.("room")).catch(()=>null),sleep(12000)]);if(!room)throw{code:"off"};
+if(host)code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+ch=await room.join("libya-"+code);
+for(let n=0;host&&n<5&&ch.peers().some(p=>!p.sameTab);n++){await ch.leave();code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);ch=await room.join("libya-"+code)}
+let boss=null;if(!host){for(let n=0;n<50&&!boss;n++){boss=ch.peers().find(p=>p.presence.host===true&&!p.sameTab);if(!boss)await sleep(150)}if(!boss)throw{code:"none"}}
+player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}
+live={ch,code,host,boss:boss?.peer,bossGone:0,people:new Map,g:0,t0:null,at:"",pick:null,open:false,cd:null,held:false,seen:null,offs:[],online:true};
+await ch.presence(host?{name:player,host:true,g:0,total:0}:{name:player,g:0,total:0});
+const lost=()=>{if(!live)return;const playing=live.t0!==null;live.online=false;if(!playing){leaveRoom();show("start");say(MSG.net)}};
+live.offs.push(ch.onPeers(sync,lost),ch.onConnection(c=>{if(live){live.online=c;paint()}},lost));
+live.lobbyTimer=setInterval(lobbyTick,200);
+$("bigcode").textContent=code.slice(0,3)+" "+code.slice(3);$("lobbysaid").textContent="";$("wainv").href="https://wa.me/?text="+encodeURIComponent(invite());say("");show("lobby");scrollTo(0,0);sync()
+}catch(e){ch?.leave().catch(()=>{});live=null;const c=e?.code;say(MSG[c]||(["not_granted","not_permitted","revoked","capability_disabled","capability_removed"].includes(c)?MSG.off:MSG.net))}finally{connecting=false}}
+function leaveRoom(){if(!live)return;const l=live;live=null;clearInterval(l.lobbyTimer);clearInterval(l.timer);l.offs.forEach(f=>f());l.ch.leave().catch(()=>{})}
+const invite=()=>"تعال العب معاي مباشر في لعبة «وين في ليبيا؟». كود الغرفة: "+live.code+" "+dareBase()+"#r-"+live.code;
+function showCode(){const m=/^#r-(\d{6})$/.exec(location.hash);if(m){openJoin(true);$("code").value=m[1];say("صاحبك عازمك لغرفته. اكتب اسمك واضغط انضم.")}}
+function openJoin(on){$("joinbox").hidden=!on;$("openjoin").setAttribute("aria-expanded",on)}
+
+// وصلت حالة جديدة من الغرفة
+function sync(){if(!live)return;const peers=live.ch.peers().filter(p=>p.kind!=="agent"&&typeof p.presence.name==="string"),here=new Set;
+for(const p of peers){here.add(p.peer);const old=live.people.get(p.peer),x=p.presence;
+live.people.set(p.peer,{name:x.name.trim().slice(0,20)||"لاعب",g:x.g,total:Number.isFinite(x.total)?Math.min(9200,Math.max(0,Math.round(x.total))):0,lock:x.lock,me:p.sameTab,here:true});
+if(!old&&!p.sameTab&&live.host&&live.t0===null&&!live.held)live.cd=Date.now()+LOBBY}
+for(const[k,v]of live.people)if(!here.has(k)){if(live.g&&v.g===live.g)v.here=false;else live.people.delete(k)}
+if(live.host){if(live.t0===null){if(!others().length)live.cd=null;const n=live.cd||0;if(n!==live.cdSent){live.cdSent=n;live.cdNo=(live.cdNo||0)+1;send({cd:n?live.cdNo:null})}}}
+else{const boss=live.ch.peers().find(p=>p.peer===live.boss);if(!boss)live.bossGone=live.bossGone||Date.now();else{live.bossGone=0;const x=boss.presence;
+if(x.cd!==live.cdNo){live.cdNo=x.cd;live.cd=x.cd?Date.now()+LOBBY:null}
+const st=okState(x.st)?x.st:null,key=st?st.g+":"+st.r:"-";
+// اللي ينضم والجولة ماشية يستنى بداية المكان الجاي، باش وقته يتطابق مع الباقي
+if(live.seen===null)live.seen=key;else if(key!==live.seen){live.seen=key;if(st&&st.g!==live.g&&st.r<8)liveStart(st.g,st.ids,st.r)}}}
+paint()}
+const others=()=>[...live.people.values()].filter(p=>!p.me&&p.here);
+
+function lobbyTick(){if(!live||screen!=="lobby")return;if(live.host&&live.cd&&Date.now()>=live.cd&&others().length)return hostBegin();paint()}
+function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.keys()];for(let n=ids.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[ids[n],ids[k]]=[ids[k],ids[n]]}
+live.cd=null;liveStart(live.g+1,ids.slice(0,8),0)}
+function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false,cd:null});
+for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
+hard=true;playingDare=null;total=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
+send(live.host?{g,total:0,lock:-1,cd:null,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
+function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(8,Math.floor(el/CYCLE)),showing=k<8&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
+if(at!==live.at){const before=live.at;live.at=at;if(before.endsWith("p"))reveal();
+if(k===8)return liveEnd();
+if(!showing||before!==k+"p"){i=k;live.pick=null;live.open=false;ask();if(live.host)send({st:{g:live.g,ids:live.ids,r:k}});if(showing)reveal()}
+paint()}
+if(!showing){const was=Math.ceil(left/10);left=Math.ceil((ROUND-el%CYCLE)/100);clock();const now=Math.ceil(left/10);if(now!==was&&now<=5&&!done)sound.tick()}
+else $("livenote").textContent=(k<7?"المكان الجاي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
+function lockPick(p){done=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p);$("res").textContent="انحفظ اختيارك، نستنوا الوقت يكمل";tone([[180,.3,.08]]);send({lock:i});paint()}
+function reveal(){live.open=true;done=false;left=live.pick?live.pick.left:0;answer(live.pick);const me=[...live.people.values()].find(p=>p.me);if(me){me.total=total;me.g=live.g}send({total});paint();$("standings").scrollIntoView({block:"nearest"})}
+function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:8}});sound.end();results();paint();scrollTo(0,0)}
+
+function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?p.total+" نقطة":"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
+function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"الاتصال مقطوع، نحاولوا نرجعوا. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
+if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;$("hold").hidden=!n||live.held;
+const sec=live.cd?Math.max(0,Math.ceil((live.cd-Date.now())/1000)):0;
+$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.cd?(sec?"اللعب يبدا بعد "+sec:"اللعب بيبدا توا..."):live.host?(n?"اضغط «ابدا توا» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. اللعب يبدا بروحه بعد ما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":8")?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
+const rank=all.filter(p=>p.g===live.g).sort((a,b)=>b.total-a.total);
+if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"جاوبوا "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
+if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
+$("place").textContent=place===1?(tie?"تعادل على المركز الأول!":rank.length>1?"مبروك، فزت!":"كمّلت الجولة."):"مركزك "+place+" من "+rank.length;
+$("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent=off+(live.host?(n?"في الغرفة معاك توا: "+n:"ما بقاش حد في الغرفة."):gone?"المضيف خرج من الغرفة.":"لو المضيف بدا جولة ثانية، تدخلها بروحك.")}}
+
+$("mkroom").onclick=()=>enterRoom(true);$("openjoin").onclick=()=>{openJoin($("joinbox").hidden);say("");if(!$("joinbox").hidden)$("code").focus()};
+$("joinbox").onsubmit=e=>{e.preventDefault();$("code").value=digits($("code").value);enterRoom(false,$("code").value)};
+$("gonow").onclick=$("rematch").onclick=hostBegin;$("hold").onclick=()=>{if(live){live.held=true;live.cd=null;sync()}};
+$("leaveroom").onclick=$("leaveend").onclick=()=>{leaveRoom();say("");show("start");scrollTo(0,0)};
+$("copyinv").onclick=async()=>{try{await navigator.clipboard.writeText(invite());$("lobbysaid").textContent="انسخت الدعوة."}catch(e){$("lobbysaid").textContent="ما قدرناش ننسخوا. اقرا الكود لأصحابك: "+live.code}};
+setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
+
+// لو تحدثت الصفحة واللاعب في نص الجولة، يكمل من وين وقف
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,done,hard,playingDare}));
+function boot(d){d=d||{};showMute();draw();showDare();showCode();try{$("name").value=localStorage.getItem("name")||""}catch(e){}if(d.name)$("name").value=d.name;
+if(d.ids?.length===8&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
+if(d.screen==="end")results();else if(d.done&&++i>7)finish();else{show("game");ask()}}else show("start")}
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+</script></body></html>
