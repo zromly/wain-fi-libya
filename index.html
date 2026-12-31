@@ -75,6 +75,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 #livenote{margin:6px 0;font-weight:700;color:var(--sand)}#place{font-size:1.25rem;font-weight:700;margin:0 0 8px}
 #start{margin-top:max(12px,calc(60svh - 150px - clamp(120px,24svh,190px)))}
 @media(max-height:500px){#start,#start:has(#dare:not([hidden])){margin-top:12px}}
+@media(min-height:501px){#start:has(#dare[hidden]):has(#party[hidden]){margin-top:max(12px,calc(60svh - 60px - clamp(120px,24svh,190px)))}}
 </style></head><body><main>
 <div class="top"><h1><img src="logo.webp" width="600" height="603" alt="وين في ليبيا؟"></h1><div class="tools"><button id="exit" hidden>خروج</button><button id="mute"></button></div></div>
 <dialog id="leave" aria-labelledby="leavetext"><p id="leavetext"></p><div class="row"><button id="stay">كمّل اللعب</button><button id="quit" class="alt">اخرج</button></div></dialog>
@@ -315,6 +316,8 @@ if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p
 $("place").textContent=place===1?(tie?"تعادل على المركز الأول!":rank.length>1?"مبروك، فزت!":"كمّلت الجولة."):"مركزك "+place+" من "+rank.length;
 $("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent=off+(live.host?(n?"في الغرفة معاك توا: "+n:"ما بقاش حد في الغرفة."):gone?"المضيف خرج من الغرفة.":"لو المضيف بدا جولة ثانية، تدخلها بروحك.")}}
 
+// بدون رابط قاعدة بيانات في config.js ما فيش غرف، فنخفوا أزرارها
+if(!window.libyaRoom)$("party").hidden=true;
 $("mkroom").onclick=()=>enterRoom(true);$("openjoin").onclick=()=>{openJoin($("joinbox").hidden);say("");if(!$("joinbox").hidden)$("code").focus()};
 $("joinbox").onsubmit=e=>{e.preventDefault();$("code").value=digits($("code").value);enterRoom(false,$("code").value)};
 $("gonow").onclick=$("rematch").onclick=hostBegin;$("hold").onclick=()=>{if(live){live.held=true;live.cd=null;sync()}};
