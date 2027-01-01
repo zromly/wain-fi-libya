@@ -113,7 +113,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <div id="liveend" hidden><p id="place"></p><div id="podium" hidden></div><ol class="people" id="finals"></ol><div id="reactend"><div id="react" role="group" aria-label="ردود سريعة"></div></div><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة أخرى</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
 <div id="sharebox"><p>تحدَّ صديقك بالأماكن نفسها:</p><div class="row"><a id="wa" target="_blank" rel="noopener">أرسل عبر واتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات التي مررت بها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
 <div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة ليظهر اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
-<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس، وصورة زليتن مع زيادة إضاءتها. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عبر <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. والمساحات الخضراء في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
+<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عبر <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. والمساحات الخضراء في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
 // الخريطة: 10 وحدات لكل درجة عرض، و8.9 لكل درجة طول (تقريباً نسبة المسافة الحقيقية عند خط 27)
 const P=(lo,la)=>[(lo-7.4)*8.9,(34.3-la)*10],geo=p=>[p.x/8.9+7.4,34.3-p.y/10];
 const dist=(a,b,c,d)=>{const k=Math.PI/180,h=Math.sin((d-b)*k/2)**2+Math.cos(b*k)*Math.cos(d*k)*Math.sin((c-a)*k/2)**2;return 12742*Math.asin(Math.sqrt(h))};
@@ -141,7 +141,7 @@ const L=[
 ["مصراتة","مدينة تجارية وصناعية على الساحل الغربي",15.09,32.38,"city","تضم مجمع الحديد والصلب، وهو من أكبر المصانع في البلاد."],
 ["سرت","في منتصف الساحل تقريبًا",16.59,31.21,"city","عرف الرومان خليج سرت باسم سيرتس الكبير."],
 ["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركزًا للحركة السنوسية في القرن التاسع عشر، وفيها وُلد الملك إدريس."],
-["زليتن","بين مصراتة والخمس، وفيها زاوية سيدي عبد السلام الأسمر",14.57,32.47,"city","زاويتها من أشهر مدارس تحفيظ القرآن في البلاد، وإلى الأسمر تُنسب الجامعة الأسمرية."],
+null, // خانة فارغة: معلم محذوف. لا تحذف السطر، لأن روابط التحدي تعتمد على أرقام الأماكن
 ["زوارة","مدينة أمازيغية على البحر قرب الحدود التونسية",12.08,32.93,"city","يحتفل أهلها في الصيف بعيد البحر «أوسّو»."],
 ["الزاوية","غرب طرابلس، وفيها مصفاة نفط كبيرة",12.73,32.75,"city","بدأت مصفاتها العمل عام 1974، وتبلغ طاقتها نحو 120 ألف برميل يوميًا."],
 ["يفرن","مدينة أمازيغية في جبل نفوسة، غرب غريان",12.53,32.06,"qasr","يقع بالقرب منها، في صفيت، ضريح من العهد الروماني على شكل برج."],
@@ -191,7 +191,6 @@ const PHOTOS={
 19:["أرسلها صاحب اللعبة", "", "", ""],
 20:["أرسلها صاحب اللعبة", "", "", ""],
 21:["أرسلها صاحب اللعبة", "", "", ""],
-22:["Syed Wali Peeran", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Sheikh_Abdus_Salam_al-Asmar_al-Faituri-Interior.jpg"],
 23:["أرسلها صاحب اللعبة", "", "", ""],
 24:["Tayeb2009", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Zawiya_Martyrs_Square.jpg"],
 25:["Paul Dober", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Oasis_near_Yefren_-_panoramio.jpg"],
@@ -262,7 +261,7 @@ function showMute(){$("mute").textContent=muted?"تشغيل الصوت":"كتم 
 const STREAK=200,MAX=(h,n)=>n*(h?1150:1000);
 function readDare(){const m=/^#c([12])-([eh])-(\d{12}|\d{16})-(\d{1,4})$/.exec(location.hash);if(!m||m[1]==="2"&&m[3].length!==12)return null;
 const v=+m[1],ids=m[3].match(/../g).map(Number),score=+m[4],h=m[2]==="h";
-return new Set(ids).size===ids.length&&ids.every(n=>n<L.length)&&score<=MAX(h,ids.length)+(v===2?STREAK*(ids.length-2):0)?{v,hard:h,ids,score}:null}
+return new Set(ids).size===ids.length&&ids.every(n=>L[n])&&score<=MAX(h,ids.length)+(v===2?STREAK*(ids.length-2):0)?{v,hard:h,ids,score}:null}
 function dareBase(){let base=HOME;try{if(self===top&&/^https?:$/.test(location.protocol))base=location.origin+location.pathname}catch(e){}return base}
 function dareLink(){return dareBase()+"#c"+(playingDare?.v||2)+"-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
 const mode=h=>h?"تحدي 15 ثانية":"رحلة هادئة";
@@ -344,7 +343,7 @@ let keys=false,cur={x:80,y:70};
 function focusMap(){$("map").classList.add("keys");moveCur(0,0);$("map").focus({preventScroll:true})}
 function moveCur(dx,dy){cur={x:Math.min(170,Math.max(2,cur.x+dx)),y:Math.min(154,Math.max(2,cur.y+dy))};const h=view.w*H/W,m=view.w/10;if(view.w<W)setView(fitIn(view.x,cur.x-view.w+m,cur.x-m),fitIn(view.y,cur.y-h+m,cur.y-m),view.w);
 $("cur").setAttribute("transform",`translate(${cur.x} ${cur.y}) scale(${view.w/W})`)}
-function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=acc=run=bonus=0;show("game");ask();scrollTo(0,0)}
+function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):L.filter(Boolean).sort(()=>Math.random()-.5).slice(0,N);i=total=acc=run=bonus=0;show("game");ask();scrollTo(0,0)}
 function finish(){
 // جولات التحدي ما تدخلش لوحة الترتيب، لأن أماكنها معروفة وممكن تتعاود
 if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb3",JSON.stringify(boards))}catch(e){}draw()}
@@ -381,7 +380,7 @@ const sleep=ms=>new Promise(f=>setTimeout(f,ms));
 const MSG={off:"تعذّر الاتصال بخدمة الغرف. تحقّق من الإنترنت وحاول مرة أخرى. يمكنك اللعب وحدك الآن.",none:"لم نجد غرفة بهذا الرمز. تحقّق من الأرقام، ومن أن المضيف ما زال في الغرفة.",code:"يجب أن يتكوّن الرمز من ستة أرقام.",net:"حدثت مشكلة في الاتصال. حاول مرة أخرى."};
 const say=t=>$("partymsg").textContent=t;
 const send=patch=>live&&live.ch.presence(patch).catch(()=>{});
-const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=N&&Array.isArray(t.ids)&&t.ids.length===N&&new Set(t.ids).size===N&&t.ids.every(n=>Number.isInteger(n)&&n>=0&&n<L.length);
+const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=N&&Array.isArray(t.ids)&&t.ids.length===N&&new Set(t.ids).size===N&&t.ids.every(n=>Number.isInteger(n)&&L[n]);
 
 async function enterRoom(host,code){if(connecting||live)return;if(!host&&code.length!==6)return say(MSG.code);
 connecting=true;say("جارٍ الاتصال بالغرفة...");let ch;try{
@@ -427,7 +426,7 @@ d.style.cssText=`order:${[2,1,3][n]};--h:${[104,76,54][no-1]}px;--d:${[900,500,1
 const others=()=>[...live.people.values()].filter(p=>!p.me&&p.here);
 
 function lobbyTick(){if(!live||screen!=="lobby")return;paint()}
-function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.keys()];for(let n=ids.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[ids[n],ids[k]]=[ids[k],ids[n]]}
+function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.keys()].filter(n=>L[n]);for(let n=ids.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[ids[n],ids[k]]=[ids[k],ids[n]]}
 liveStart(live.g+1,ids.slice(0,N),0)}
 function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false});
 for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
@@ -467,7 +466,7 @@ setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,acc,run,bonus,done,hard,playingDare}));
 function boot(d){d=d||{};showMute();draw();showDare();showCode();try{$("name").value=localStorage.getItem("name")||""}catch(e){}if(d.name)$("name").value=d.name;
-if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,acc=0,run=0,bonus=0,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
+if([N,8].includes(d.ids?.length)&&d.ids.every(n=>L[n])&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,acc=0,run=0,bonus=0,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
 if(d.screen==="end")results();else if(d.done&&++i>=q.length)finish();else{show("game");ask()}}else show("start")}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
