@@ -86,7 +86,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <div id="party"><p>العب مع أصحابك في نفس الوقت</p><div class="row"><button id="mkroom" class="ghost">اعمل غرفة</button><button id="openjoin" class="ghost" aria-expanded="false" aria-controls="joinbox">انضم بكود</button></div>
 <form id="joinbox" hidden><label for="code">كود الغرفة، ستة أرقام</label><div class="row"><input id="code" inputmode="numeric" autocomplete="off" maxlength="9"><button>انضم</button></div></form><p id="partymsg" role="status"></p></div></section>
 <section id="lobby" hidden><h2>كود الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">ابعت الكود في الواتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
-<p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدا توا</button><button id="hold" class="alt">استنى شوية</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
+<p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدا اللعب</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
 <section id="game" hidden><div id="status"><span id="count"></span><span id="pts"></span></div><div id="clock"><div id="bar"><div id="time"></div></div><span id="secs"></span></div>
 <div class="post"><div id="pic"></div><p id="clue"></p></div>
 <svg id="map" viewBox="-10 -4 190 160" tabindex="0" role="application" aria-label="خريطة ليبيا التقريبية. حرّك المؤشر بالأسهم، ومع Shift يتحرك أسرع، واضغط Enter لتحديد المكان"><polygon id="land" fill="#ecc77f" stroke="#fbf8f1" stroke-width=".8"/><g id="nb"><text class="sea" x="92" y="12">البحر المتوسط</text><text x="9" y="9">تونس</text><text transform="translate(0 62) rotate(-90)">الجزائر</text><text x="32" y="120">النيجر</text><text x="92" y="136">تشاد</text><text x="166" y="151">السودان</text><text transform="translate(174 70) rotate(90)">مصر</text></g><g id="marks"></g><g id="cur"><circle r="5" fill="none" stroke="#2a1710" stroke-width="1.6"/><path d="M-9 0h6M3 0h6M0-9v6M0 3v6" stroke="#2a1710" stroke-width="1.6"/></g></svg><p id="pos" class="sr" aria-live="polite"></p>
@@ -243,7 +243,7 @@ addEventListener("hashchange",()=>{if(live)return;showCode();showDare();if(dare)
 // ===== الغرف =====
 // كل تلفون ينشر حالته (presence) في غرفة اسمها من الكود. المضيف ينشر الأماكن ولحظة البداية،
 // وبعدها كل تلفون يمشي بنفس التوقيت من عنده: 15 ثانية لعب، 5 ثواني للنتيجة، وبعدها المكان الجاي.
-const ROUND=15000,REVEAL=5000,CYCLE=ROUND+REVEAL,LOBBY=10000;
+const ROUND=15000,REVEAL=5000,CYCLE=ROUND+REVEAL;
 let live=null,connecting=false;
 const digits=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"").slice(0,6);
 const sleep=ms=>new Promise(f=>setTimeout(f,ms));
@@ -260,7 +260,7 @@ ch=await room.join("libya-"+code);
 for(let n=0;host&&n<5&&ch.peers().some(p=>!p.sameTab);n++){await ch.leave();code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);ch=await room.join("libya-"+code)}
 let boss=null;if(!host){for(let n=0;n<50&&!boss;n++){boss=ch.peers().find(p=>p.presence.host===true&&!p.sameTab);if(!boss)await sleep(150)}if(!boss)throw{code:"none"}}
 player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}
-live={ch,code,host,boss:boss?.peer,bossGone:0,people:new Map,g:0,t0:null,at:"",pick:null,open:false,cd:null,held:false,seen:null,offs:[],online:true};
+live={ch,code,host,boss:boss?.peer,bossGone:0,people:new Map,g:0,t0:null,at:"",pick:null,open:false,seen:null,offs:[],online:true};
 await ch.presence(host?{name:player,host:true,g:0,total:0}:{name:player,g:0,total:0});
 const lost=()=>{if(!live)return;const playing=live.t0!==null;live.online=false;if(!playing){leaveRoom();show("start");say(MSG.net)}};
 live.offs.push(ch.onPeers(sync,lost),ch.onConnection(c=>{if(live){live.online=c;paint()}},lost));
@@ -274,26 +274,23 @@ function openJoin(on){$("joinbox").hidden=!on;$("openjoin").setAttribute("aria-e
 
 // وصلت حالة جديدة من الغرفة
 function sync(){if(!live)return;const peers=live.ch.peers().filter(p=>p.kind!=="agent"&&typeof p.presence.name==="string"),here=new Set;
-for(const p of peers){here.add(p.peer);const old=live.people.get(p.peer),x=p.presence;
-live.people.set(p.peer,{name:x.name.trim().slice(0,20)||"لاعب",g:x.g,total:Number.isFinite(x.total)?Math.min(9200,Math.max(0,Math.round(x.total))):0,lock:x.lock,me:p.sameTab,here:true});
-if(!old&&!p.sameTab&&live.host&&live.t0===null&&!live.held)live.cd=Date.now()+LOBBY}
+for(const p of peers){here.add(p.peer);const x=p.presence;
+live.people.set(p.peer,{name:x.name.trim().slice(0,20)||"لاعب",g:x.g,total:Number.isFinite(x.total)?Math.min(9200,Math.max(0,Math.round(x.total))):0,lock:x.lock,me:p.sameTab,here:true});}
 for(const[k,v]of live.people)if(!here.has(k)){if(live.g&&v.g===live.g)v.here=false;else live.people.delete(k)}
-if(live.host){if(live.t0===null){if(!others().length)live.cd=null;const n=live.cd||0;if(n!==live.cdSent){live.cdSent=n;live.cdNo=(live.cdNo||0)+1;send({cd:n?live.cdNo:null})}}}
-else{const boss=live.ch.peers().find(p=>p.peer===live.boss);if(!boss)live.bossGone=live.bossGone||Date.now();else{live.bossGone=0;const x=boss.presence;
-if(x.cd!==live.cdNo){live.cdNo=x.cd;live.cd=x.cd?Date.now()+LOBBY:null}
+if(!live.host){const boss=live.ch.peers().find(p=>p.peer===live.boss);if(!boss)live.bossGone=live.bossGone||Date.now();else{live.bossGone=0;const x=boss.presence;
 const st=okState(x.st)?x.st:null,key=st?st.g+":"+st.r:"-";
 // اللي ينضم والجولة ماشية يستنى بداية المكان الجاي، باش وقته يتطابق مع الباقي
 if(live.seen===null)live.seen=key;else if(key!==live.seen){live.seen=key;if(st&&st.g!==live.g&&st.r<8)liveStart(st.g,st.ids,st.r)}}}
 paint()}
 const others=()=>[...live.people.values()].filter(p=>!p.me&&p.here);
 
-function lobbyTick(){if(!live||screen!=="lobby")return;if(live.host&&live.cd&&Date.now()>=live.cd&&others().length)return hostBegin();paint()}
+function lobbyTick(){if(!live||screen!=="lobby")return;paint()}
 function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.keys()];for(let n=ids.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[ids[n],ids[k]]=[ids[k],ids[n]]}
-live.cd=null;liveStart(live.g+1,ids.slice(0,8),0)}
-function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false,cd:null});
+liveStart(live.g+1,ids.slice(0,8),0)}
+function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false});
 for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
 hard=true;playingDare=null;total=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
-send(live.host?{g,total:0,lock:-1,cd:null,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
+send(live.host?{g,total:0,lock:-1,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
 function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(8,Math.floor(el/CYCLE)),showing=k<8&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
 if(at!==live.at){const before=live.at;live.at=at;if(before.endsWith("p"))reveal();
 if(k===8)return liveEnd();
@@ -307,9 +304,8 @@ function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:
 
 function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?p.total+" نقطة":"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
 function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"الاتصال مقطوع، نحاولوا نرجعوا. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
-if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;$("hold").hidden=!n||live.held;
-const sec=live.cd?Math.max(0,Math.ceil((live.cd-Date.now())/1000)):0;
-$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.cd?(sec?"اللعب يبدا بعد "+sec:"اللعب بيبدا توا..."):live.host?(n?"اضغط «ابدا توا» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. اللعب يبدا بروحه بعد ما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":8")?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
+if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;
+$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"في الغرفة معاك توا: "+n+". اضغط «ابدا اللعب» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. أنت اللي تبدا اللعب لما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":8")?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
 const rank=all.filter(p=>p.g===live.g).sort((a,b)=>b.total-a.total);
 if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"جاوبوا "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
 if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
@@ -320,7 +316,7 @@ $("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent
 if(!window.libyaRoom)$("party").hidden=true;
 $("mkroom").onclick=()=>enterRoom(true);$("openjoin").onclick=()=>{openJoin($("joinbox").hidden);say("");if(!$("joinbox").hidden)$("code").focus()};
 $("joinbox").onsubmit=e=>{e.preventDefault();$("code").value=digits($("code").value);enterRoom(false,$("code").value)};
-$("gonow").onclick=$("rematch").onclick=hostBegin;$("hold").onclick=()=>{if(live){live.held=true;live.cd=null;sync()}};
+$("gonow").onclick=$("rematch").onclick=hostBegin;
 $("leaveroom").onclick=$("leaveend").onclick=()=>{leaveRoom();say("");show("start");scrollTo(0,0)};
 $("copyinv").onclick=async()=>{try{await navigator.clipboard.writeText(invite());$("lobbysaid").textContent="انسخت الدعوة."}catch(e){$("lobbysaid").textContent="ما قدرناش ننسخوا. اقرا الكود لأصحابك: "+live.code}};
 setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
