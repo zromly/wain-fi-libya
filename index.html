@@ -82,7 +82,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <section id="start"><p>شوف البطاقة، اقرأ التلميح، وحدد المكان على الخريطة.</p>
 <label for="name">اسم اللاعب</label><input id="name" maxlength="20">
 <div id="dare" hidden><p id="daretext"></p><div class="row"><button id="accept">اقبل التحدي</button></div></div>
-<div class="row"><button id="easy">رحلة هادية</button><button id="hard" class="alt">تحدي 15 ثانية</button></div>
+<div class="row"><button id="easy">رحلة هادئة</button><button id="hard" class="alt">تحدي 15 ثانية</button></div>
 <div id="party"><p>العب مع أصحابك في نفس الوقت</p><div class="row"><button id="mkroom" class="ghost">اعمل غرفة</button><button id="openjoin" class="ghost" aria-expanded="false" aria-controls="joinbox">انضم بكود</button></div>
 <form id="joinbox" hidden><label for="code">كود الغرفة، ستة أرقام</label><div class="row"><input id="code" inputmode="numeric" autocomplete="off" maxlength="9"><button>انضم</button></div></form><p id="partymsg" role="status"></p></div></section>
 <section id="lobby" hidden><h2>كود الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">ابعت الكود في الواتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
@@ -93,8 +93,8 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <div aria-live="polite"><p id="res"></p><p id="fact"></p><div aria-live="off"><p id="livenote"></p><ol class="people" id="standings" hidden></ol></div></div><button id="next" hidden>المكان التالي</button></section>
 <section id="end" hidden><p id="rank"></p><h2 id="score"></h2><p id="versus" hidden></p>
 <div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة ثانية</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
-<div id="sharebox"><p>تحدى صاحبك بنفس الأماكن الثمانية:</p><div class="row"><a id="wa" target="_blank" rel="noopener">ابعت في الواتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات اللي مريت بيها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
-<div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة وسجّل اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادية</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
+<div id="sharebox"><p>تحدى صاحبك بنفس الأماكن:</p><div class="row"><a id="wa" target="_blank" rel="noopener">ابعت في الواتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات اللي مريت بيها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
+<div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة وسجّل اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
 <details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عن طريق <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. الخضرة في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
 // الخريطة: 10 وحدات لكل درجة عرض، و8.9 لكل درجة طول (تقريباً نسبة المسافة الحقيقية عند خط 27)
 const P=(lo,la)=>[(lo-7.4)*8.9,(34.3-la)*10],geo=p=>[p.x/8.9+7.4,34.3-p.y/10];
@@ -170,11 +170,14 @@ const card=t=>`<svg viewBox="0 0 320 140" aria-hidden="true">${R(0,0,320,140,"#b
 const picture=l=>{const n=L.indexOf(l);return PHOTOS[n]?`<img src="photos/${n}.jpg" width="800" height="350" alt="صورة المكان المطلوب">`:card(l[4])};
 $("credlist").replaceChildren(...Object.entries(PHOTOS).map(([n,[artist,lic,licurl,page]])=>{const li=document.createElement("li"),a=(t,h)=>{const e=document.createElement(h?"a":"span");e.textContent=t;if(h){e.href=h;e.target="_blank";e.rel="noopener"}return e};li.append(a(L[n][0],page),"، ",a(artist));if(lic)li.append("، ",a(lic,licurl));return li}));
 const HOME="https://zromly.github.io/wain-fi-libya/"; // عنوان اللعبة المنشورة
+const N=6; // عدد الأماكن في الجولة
 const RANKS=[[.85,"ولد بلاد"],[.65,"دليل صحراء"],[.35,"رحّال"],[0,"ضيف"]];
 let q=[],i=0,total=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
 try{muted=localStorage.getItem("muted")==="1"}catch(e){}
-try{const saved=JSON.parse(localStorage.getItem("lb2"));
-if(saved)boards=saved;else for(const[n,p]of JSON.parse(localStorage.getItem("lb"))||[]){const h=n.endsWith(" (تحدي)");boards[h?"hard":"easy"].push([h?n.slice(0,-7):n,p])}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("lb3")),eight=JSON.parse(localStorage.getItem("lb2"));
+// النتائج القديمة كانت من 8 أماكن: نحوّلوها لنسبة 6 باش المقارنة تكون عادلة
+const fit=p=>Math.round(p*N/8);
+if(saved)boards=saved;else if(eight)for(const k in boards)boards[k]=(eight[k]||[]).map(([n,p])=>[n,fit(p)]);else for(const[n,p]of JSON.parse(localStorage.getItem("lb"))||[]){const h=n.endsWith(" (تحدي)");boards[h?"hard":"easy"].push([h?n.slice(0,-7):n,fit(p)])}}catch(e){}
 
 // الصوت: نغمات مولّدة، بدون ملفات
 let audio;
@@ -183,19 +186,19 @@ for(const[f,at,len]of notes){const o=audio.createOscillator(),g=audio.createGain
 const sound={near:()=>tone([[180,.3,.08],[523,.4,.15],[659,.5,.15],[784,.6,.3]]),mid:()=>tone([[180,.3,.08],[440,.4,.15],[523,.5,.25]]),far:()=>tone([[180,.3,.08],[260,.4,.2],[196,.55,.35]]),late:()=>tone([[220,0,.2],[165,.2,.4]],"triangle"),tick:()=>tone([[880,0,.05]],"square",.03),end:()=>tone([[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]])};
 function showMute(){$("mute").textContent=muted?"شغّل الصوت":"اكتم الصوت"}
 
-// رابط التحدي: ‎#c1-e-0102030405060708-7944‎ = النسخة، الوضع، أرقام الأماكن، النتيجة
-const MAX=h=>h?9200:8000;
-function readDare(){const m=/^#c1-([eh])-(\d{16})-(\d{1,4})$/.exec(location.hash);if(!m)return null;
+// رابط التحدي: ‎#c1-e-010203040506-5944‎ = النسخة، الوضع، أرقام الأماكن، النتيجة. الروابط القديمة فيها 8 أماكن ومازالت تخدم.
+const MAX=(h,n)=>n*(h?1150:1000);
+function readDare(){const m=/^#c1-([eh])-(\d{12}|\d{16})-(\d{1,4})$/.exec(location.hash);if(!m)return null;
 const ids=m[2].match(/../g).map(Number),score=+m[3],h=m[1]==="h";
-return new Set(ids).size===8&&ids.every(n=>n<L.length)&&score<=MAX(h)?{hard:h,ids,score}:null}
+return new Set(ids).size===ids.length&&ids.every(n=>n<L.length)&&score<=MAX(h,ids.length)?{hard:h,ids,score}:null}
 function dareBase(){let base=HOME;try{if(self===top&&/^https?:$/.test(location.protocol))base=location.origin+location.pathname}catch(e){}return base}
 function dareLink(){return dareBase()+"#c1-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
-const mode=h=>h?"تحدي 15 ثانية":"رحلة هادية";
+const mode=h=>h?"تحدي 15 ثانية":"رحلة هادئة";
 function showDare(){dare=readDare();$("dare").hidden=!dare;if(dare)$("daretext").textContent="صاحبك تحداك! جاب "+dare.score+" نقطة في وضع «"+mode(dare.hard)+"». تقدر تغلبه في نفس الأماكن؟"}
 
 function show(name){screen=name;for(const k of["start","lobby","game","end"])$(k).hidden=k!==name;document.body.classList.toggle("playing",name==="game");$("exit").hidden=name!=="game";if(name!=="game"&&$("leave").open)$("leave").close()}
 function draw(){const empty=!boards.easy.length&&!boards.hard.length;$("none").hidden=!empty;$("boards").hidden=empty;for(const k in boards)$("board-"+k).replaceChildren(...boards[k].map(b=>{const l=document.createElement("li");l.textContent=b[0]+": "+b[1];return l}))}
-function ask(){done=false;clearInterval(timer);$("count").textContent="مكان "+(i+1)+" من 8";$("pts").textContent=total+" نقطة";$("pic").innerHTML=picture(q[i]);if(i<7&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="المس الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<7?"المكان التالي":"شوف النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
+function ask(){done=false;clearInterval(timer);$("count").textContent="مكان "+(i+1)+" من "+q.length;$("pts").textContent=total+" نقطة";$("pic").innerHTML=picture(q[i]);if(i<q.length-1&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="المس الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<q.length-1?"المكان التالي":"شوف النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
 if(hard&&!live){left=150;clock();timer=setInterval(()=>{left--;clock();if(left<=0)answer(null);else if(left<=50&&left%10===0)sound.tick()},100)}}
 function clock(){$("time").style.width=left/1.5+"%";$("secs").textContent=Math.ceil(left/10)+" ث";$("clock").classList.toggle("hurry",left<=50)}
 const pinAt=p=>`<g class="drop"><path transform="translate(${p.x} ${p.y})" d="M0 0C-1.5-4-4-5.500-4-8.500a4 4 0 0 1 8 0C4-5.500 1.500-4 0 0z" fill="#a8431f" stroke="#fff" stroke-width=".6"/><circle cx="${p.x}" cy="${p.y-8.5}" r="1.400" fill="#fff"/></g>`;
@@ -213,12 +216,12 @@ const[cx,cy]=spots.find(free)||spots[0];t.setAttribute("x",cx);t.setAttribute("y
 let keys=false,cur={x:80,y:70};
 function focusMap(){$("map").classList.add("keys");moveCur(0,0);$("map").focus({preventScroll:true})}
 function moveCur(dx,dy){cur={x:Math.min(170,Math.max(2,cur.x+dx)),y:Math.min(154,Math.max(2,cur.y+dy))};$("cur").setAttribute("transform",`translate(${cur.x} ${cur.y})`)}
-function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,8);i=total=0;show("game");ask();scrollTo(0,0)}
+function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=0;show("game");ask();scrollTo(0,0)}
 function finish(){
 // جولات التحدي ما تدخلش لوحة الترتيب، لأن أماكنها معروفة وممكن تتعاود
-if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb2",JSON.stringify(boards))}catch(e){}draw()}
+if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb3",JSON.stringify(boards))}catch(e){}draw()}
 sound.end();results();scrollTo(0,0)}
-function results(){const rank=RANKS.find(r=>total>=r[0]*MAX(hard))[1];
+function results(){const rank=RANKS.find(r=>total>=r[0]*MAX(hard,q.length))[1];
 $("rank").textContent=rank;$("score").textContent="مجموعك "+total+" نقطة";
 $("liveend").hidden=!live;$("sharebox").hidden=$("againrow").hidden=!!live;$("versus").hidden=!playingDare;if(playingDare){const d=total-playingDare.score;$("versus").textContent=(d>0?"غلبت صاحبك بفرق "+d+" نقطة!":d<0?"صاحبك غلبك بفرق "+-d+" نقطة.":"تعادل! نفس نتيجة صاحبك.")+" نتيجته "+playingDare.score+"."}
 $("wa").href="https://wa.me/?text="+encodeURIComponent(message(rank));$("said").textContent="";$("link").hidden=true;$("link").value=message(rank);
@@ -234,7 +237,7 @@ addEventListener("keydown",e=>{if(["Tab","Enter"," "].includes(e.key)||e.key.sta
 addEventListener("pointerdown",()=>{keys=false;$("map").classList.remove("keys")},true);
 $("exit").onclick=()=>{$("leavetext").textContent=live?"تبي تخرج من الغرفة؟ أصحابك يكمّلوا بلاش بيك.":"تبي تخرج من الجولة؟ نقاطها ما تنحسبش.";$("leave").showModal()};$("stay").onclick=()=>$("leave").close();
 $("quit").onclick=()=>{leaveRoom();clearInterval(timer);done=true;show("start");scrollTo(0,0)};
-$("next").onclick=()=>{if(++i<8)ask();else finish()};
+$("next").onclick=()=>{if(++i<q.length)ask();else finish()};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").value);$("said").textContent="انسخت الرسالة، الصقها وين تبي."}catch(e){$("link").hidden=false;$("link").focus();$("link").select();$("said").textContent="انسخ الرسالة من هنا:"}};
 $("mute").onclick=()=>{muted=!muted;try{localStorage.setItem("muted",muted?"1":"0")}catch(e){}showMute();sound.mid()};
 $("again").onclick=()=>{if(location.hash)location.hash="";showDare();show("start");scrollTo(0,0)};
@@ -250,7 +253,7 @@ const sleep=ms=>new Promise(f=>setTimeout(f,ms));
 const MSG={off:"ما قدرناش نتصلوا بخدمة الغرف. تأكد من النت وجرّب مرة ثانية. تقدر تلعب بروحك عادي.",none:"ما لقيناش غرفة بالكود هذا. تأكد من الأرقام، وإن المضيف مزال فاتح الغرفة.",code:"الكود لازم يكون ستة أرقام.",net:"صارت مشكلة في الاتصال. جرّب مرة ثانية."};
 const say=t=>$("partymsg").textContent=t;
 const send=patch=>live&&live.ch.presence(patch).catch(()=>{});
-const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=8&&Array.isArray(t.ids)&&t.ids.length===8&&new Set(t.ids).size===8&&t.ids.every(n=>Number.isInteger(n)&&n>=0&&n<L.length);
+const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=N&&Array.isArray(t.ids)&&t.ids.length===N&&new Set(t.ids).size===N&&t.ids.every(n=>Number.isInteger(n)&&n>=0&&n<L.length);
 
 async function enterRoom(host,code){if(connecting||live)return;if(!host&&code.length!==6)return say(MSG.code);
 connecting=true;say("نتصلوا بالغرفة...");let ch;try{
@@ -280,32 +283,32 @@ for(const[k,v]of live.people)if(!here.has(k)){if(live.g&&v.g===live.g)v.here=fal
 if(!live.host){const boss=live.ch.peers().find(p=>p.peer===live.boss);if(!boss)live.bossGone=live.bossGone||Date.now();else{live.bossGone=0;const x=boss.presence;
 const st=okState(x.st)?x.st:null,key=st?st.g+":"+st.r:"-";
 // اللي ينضم والجولة ماشية يستنى بداية المكان الجاي، باش وقته يتطابق مع الباقي
-if(live.seen===null)live.seen=key;else if(key!==live.seen){live.seen=key;if(st&&st.g!==live.g&&st.r<8)liveStart(st.g,st.ids,st.r)}}}
+if(live.seen===null)live.seen=key;else if(key!==live.seen){live.seen=key;if(st&&st.g!==live.g&&st.r<N)liveStart(st.g,st.ids,st.r)}}}
 paint()}
 const others=()=>[...live.people.values()].filter(p=>!p.me&&p.here);
 
 function lobbyTick(){if(!live||screen!=="lobby")return;paint()}
 function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.keys()];for(let n=ids.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[ids[n],ids[k]]=[ids[k],ids[n]]}
-liveStart(live.g+1,ids.slice(0,8),0)}
+liveStart(live.g+1,ids.slice(0,N),0)}
 function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false});
 for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
 hard=true;playingDare=null;total=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
 send(live.host?{g,total:0,lock:-1,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
-function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(8,Math.floor(el/CYCLE)),showing=k<8&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
+function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(N,Math.floor(el/CYCLE)),showing=k<N&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
 if(at!==live.at){const before=live.at;live.at=at;if(before.endsWith("p"))reveal();
-if(k===8)return liveEnd();
+if(k===N)return liveEnd();
 if(!showing||before!==k+"p"){i=k;live.pick=null;live.open=false;ask();if(live.host)send({st:{g:live.g,ids:live.ids,r:k}});if(showing)reveal()}
 paint()}
 if(!showing){const was=Math.ceil(left/10);left=Math.ceil((ROUND-el%CYCLE)/100);clock();const now=Math.ceil(left/10);if(now!==was&&now<=5&&!done)sound.tick()}
-else $("livenote").textContent=(k<7?"المكان الجاي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
+else $("livenote").textContent=(k<N-1?"المكان الجاي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
 function lockPick(p){done=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p);$("res").textContent="انحفظ اختيارك، نستنوا الوقت يكمل";tone([[180,.3,.08]]);send({lock:i});paint()}
 function reveal(){live.open=true;done=false;left=live.pick?live.pick.left:0;answer(live.pick);const me=[...live.people.values()].find(p=>p.me);if(me){me.total=total;me.g=live.g}send({total});paint();$("standings").scrollIntoView({block:"nearest"})}
-function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:8}});sound.end();results();paint();scrollTo(0,0)}
+function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:N}});sound.end();results();paint();scrollTo(0,0)}
 
 function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?p.total+" نقطة":"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
 function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"الاتصال مقطوع، نحاولوا نرجعوا. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
 if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;
-$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"في الغرفة معاك توا: "+n+". اضغط «ابدا اللعب» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. أنت اللي تبدا اللعب لما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":8")?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
+$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"في الغرفة معاك توا: "+n+". اضغط «ابدا اللعب» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. أنت اللي تبدا اللعب لما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":"+N)?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
 const rank=all.filter(p=>p.g===live.g).sort((a,b)=>b.total-a.total);
 if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"جاوبوا "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
 if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
@@ -325,7 +328,7 @@ setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,done,hard,playingDare}));
 function boot(d){d=d||{};showMute();draw();showDare();showCode();try{$("name").value=localStorage.getItem("name")||""}catch(e){}if(d.name)$("name").value=d.name;
-if(d.ids?.length===8&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
-if(d.screen==="end")results();else if(d.done&&++i>7)finish();else{show("game");ask()}}else show("start")}
+if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
+if(d.screen==="end")results();else if(d.done&&++i>=q.length)finish();else{show("game");ask()}}else show("start")}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
