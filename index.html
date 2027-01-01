@@ -21,17 +21,35 @@ input{width:100%;margin-bottom:10px}
 #bar{height:8px;background:#5a3b2a;border-radius:4px;overflow:hidden}#time{height:100%;background:var(--sand)}
 #status{display:flex;justify-content:space-between;margin:6px 0;font-weight:700}
 #album{display:grid;grid-template-columns:1fr 1fr;gap:8px}#album .post{margin:0}#album p{font-size:.9rem}
-#around{fill:rgba(38,26,20,.34)}#lines{fill:none;stroke:#fbf1dc;stroke-width:.6;stroke-dasharray:2 1.6;opacity:.8}#land{fill:none;stroke:#fffaf0;stroke-width:.9;stroke-linejoin:round}#nb text{fill:#fffaf0;font-size:8.5px;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(38,22,14,.6);stroke-width:1.6px;stroke-linejoin:round}#nb .sea{fill:#e4f6f8;font-style:italic;stroke:rgba(10,48,66,.55)}
+#around{fill:rgba(38,26,20,.34)}#lines{fill:none;stroke:#fbf1dc;stroke-width:calc(.6px*var(--k,1));stroke-dasharray:2 1.6;opacity:.8}#land{fill:none;stroke:#fffaf0;stroke-width:calc(.9px*var(--k,1));stroke-linejoin:round}#nb text{fill:#fffaf0;font-size:calc(8.5px*var(--k,1));font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(38,22,14,.6);stroke-width:calc(1.6px*var(--k,1));stroke-linejoin:round}#nb .sea{fill:#e4f6f8;font-style:italic;stroke:rgba(10,48,66,.55)}
 .boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boards h4{margin:0}.boards ol{margin:6px 0;padding-inline-start:22px;overflow-wrap:anywhere}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.playing h1{font-size:1.5rem;margin:0}
-#fact{margin:8px 0 14px;line-height:1.6}#fact:empty{display:none}#res{font-weight:700;margin:12px 0 4px}
+#fact{margin:0;line-height:1.6;font-size:1rem;font-weight:400}#res{font-weight:700;margin:12px 0 4px}
 #dare,#versus{background:var(--sand);color:var(--ink);border-radius:10px;padding:14px;margin:12px 0;font-weight:700}#dare p{margin:0 0 10px}
 #rank{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--sand);margin:4px 0}#score{margin:0}#acc{margin:0 0 12px}
 #wa,.walink{flex:1;text-align:center;background:#1e7d46;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px}
 #link{direction:ltr;margin:10px 0 0}#said{min-height:1.5em;margin:6px 0}
 .drop{animation:drop .35s cubic-bezier(.5,0,.8,.5)}.late{animation:show .25s .35s both}
 @keyframes drop{from{transform:translateY(-45px);opacity:0}}@keyframes show{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){.drop,.late{animation:none}}
+.at{transform:translate(var(--x),var(--y)) scale(var(--k,1))}
+.draw{fill:none;stroke-dasharray:1;animation:draw .4s .45s ease-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hit{animation:hit .4s .8s cubic-bezier(.3,1.7,.5,1) both}@keyframes hit{from{transform:scale(0)}}
+.ring{fill:none;stroke:#fff;animation:ring .8s .9s ease-out both}@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(4);opacity:0}}
+.bit{animation:bit 1.3s .95s cubic-bezier(.1,.7,.4,1) both}@keyframes bit{0%{transform:scale(0);opacity:1}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:0}}
+.late{animation-delay:.85s}
+#card{perspective:1100px;margin:12px 0;position:relative}#flip{display:grid;transform-style:preserve-3d;transition:transform .6s .25s cubic-bezier(.4,.1,.2,1)}#flip>.post{grid-area:1/1;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;gap:6px;visibility:hidden;transition:visibility 0s .5s}#back h3{margin:0;font-family:"Aref Ruqaa","Noto Naskh Arabic",serif;font-size:2.1rem;line-height:1.35;color:#a8431f}
+#card.turned #flip{transform:rotateY(180deg)}#card.turned #back{visibility:visible}#card:not(.turned) #flip{transition-delay:0s}
+#turn{position:absolute;left:14px;top:14px;min-height:44px;padding:6px 14px;font-size:.85rem;background:var(--glass);color:#fff}
+#mapbox{position:relative}#mapbox svg{display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}#map.close{cursor:grab}
+#zoom{position:absolute;left:8px;bottom:8px;display:grid;gap:6px}#zoom button{width:44px;height:44px;padding:0;font-size:1.5rem;line-height:1;background:rgba(44,24,18,.86);color:#fff}#game.done #zoom{display:none}
+#ok{display:block;width:100%;margin-top:10px;background:#1e7d46;color:#fff;font-size:1.1rem}
+#streak{margin:6px 0;color:var(--sand);font-weight:700}#streak:empty{display:none}
+#react{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#react button{flex:1 1 40%;min-height:44px;padding:8px;font-size:.95rem}
+.people li{align-items:center;position:relative}.said{background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 12px;font-size:.9rem;font-weight:700;margin-inline:auto 0;animation:said 3.5s both}@keyframes said{0%{transform:scale(.3);opacity:0}8%{transform:scale(1.12);opacity:1}14%,88%{transform:none;opacity:1}100%{opacity:0}}
+#podium{display:flex;align-items:flex-end;gap:8px;margin:14px 0}#podium>div{flex:1 1 0;min-width:0;text-align:center}#podium .who{font-weight:700;overflow-wrap:anywhere;line-height:1.3}#podium .me .who{color:var(--sand)}#podium .gone{opacity:.65}#podium small{display:block;font-size:.85rem;margin:2px 0 6px}#podium .step{border-radius:10px 10px 0 0;background:var(--sand);color:var(--ink);font-size:1.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;height:var(--h);transform-origin:bottom}
+#podium.fresh .step{animation:rise .5s var(--d) cubic-bezier(.3,1.3,.5,1) both}#podium.fresh .who,#podium.fresh small{animation:show .3s calc(var(--d) + .35s) both}@keyframes rise{from{transform:scaleY(0)}}#podium .said{display:inline-block;margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){.drop,.late,.draw,.hit,#podium.fresh *{animation:none}.ring,.bit{display:none}#flip{transition:none}.said{animation:none}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(rgba(38,18,28,.62),rgba(38,18,28,0) 34%),url(theatre.jpg) center/cover}
 h1,#rank{font-family:"Aref Ruqaa","Noto Naskh Arabic",serif;font-weight:700;line-height:1.3;font-size:3.6rem}
 h1{margin:0}.playing h1{font-size:2rem}
@@ -55,9 +73,9 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 @media(orientation:landscape) and (min-width:640px){
 .playing main{max-width:1180px;padding-block:10px}
 #game{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:18px;margin:8px 0 0}
-#game>*{grid-column:1}#map{grid-column:2;grid-row:1/-1;width:auto;height:min(calc(100svh - 100px),620px);max-width:56vw}
-#game .post{align-self:start}#next{justify-self:start;align-self:start}}
-@media(orientation:landscape) and (min-width:640px) and (max-height:500px){#game .post{padding:6px;margin:8px 0}#game .post svg,#game .post img{max-height:calc(100svh - 240px)}#game.done .post{display:none}}
+#game>*{grid-column:1}#mapbox{grid-column:2;grid-row:1/-1;align-self:start}#map{width:auto;height:min(calc(100svh - 100px),620px);max-width:56vw}
+#card{align-self:start}#next{justify-self:start;align-self:start}}
+@media(orientation:landscape) and (min-width:640px) and (max-height:500px){#card{margin:8px 0}#game .post{padding:6px}#game .post svg,#game .post img{max-height:calc(100svh - 240px)}#back h3{font-size:1.4rem}#fact{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){button,#wa{transition:none}button:active,#wa:active{transform:none}}
 #credits{margin-top:14px;font-size:.85rem}#credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}#credits summary::before{content:"+";margin-inline-end:8px}#credits[open] summary::before{content:"−"}#credits ul{margin:0;padding-inline-start:18px;line-height:1.7}#credits a{color:var(--sand)}
 .top{align-items:flex-start}.playing .top{align-items:center}h1{line-height:0}h1 img{display:block;width:clamp(120px,24svh,190px);height:auto;filter:drop-shadow(0 3px 8px rgba(38,18,28,.5))}.playing h1{line-height:0}.playing h1 img{width:56px}
@@ -88,11 +106,11 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <section id="lobby" hidden><h2>رمز الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">أرسل الرمز عبر واتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
 <p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدأ اللعب</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
 <section id="game" hidden><div id="status"><span id="count"></span><span id="pts"></span></div><div id="clock"><div id="bar"><div id="time"></div></div><span id="secs"></span></div>
-<div class="post"><div id="pic"></div><p id="clue"></p></div>
-<svg id="map" viewBox="0 0 172 156" tabindex="0" role="application" aria-label="خريطة ليبيا وجيرانها. حرّك المؤشر بالأسهم، ومع Shift يتحرك أسرع، واضغط Enter لتحديد المكان"><image href="map.webp" width="172" height="156"/><path id="around" fill-rule="evenodd" d="M180.9 166L-8.9 166L-8.9 -10L32.7 -10L33.5 -9.2L32.6 -8.5L32.2 -7.9L32.2 -7.3L31.3 -6.6L31.3 -5.7L30.8 -5.3L30.9 -5L29.5 -3.6L28.7 -3.3L28.3 -2.3L27.3 -2.1L26.5 -1.2L25.7 -1.1L24.3 -0.3L23.2 1.3L23.8 3.5L26.1 6L27.5 6.5L29.5 5.9L29.7 7L29.1 7.5L29.7 8.2L31.2 7.6L31.4 7.3L31.2 6.8L31.9 6.6L33 7.5L32.9 9.4L34.7 10.1L33.2 9.9L33.1 10.2L33.6 10.9L35.9 11.1L35.2 10.4L37.7 11.8L38.3 11.9L38.2 11.5L39.6 12.1L43.7 14.5L47.4 14.9L50.5 14.2L51.3 13.8L53 13.9L55 14.9L57.2 15L60.4 15.8L62.9 17.7L65.2 18.4L69.3 19L70.2 19.8L71 21.2L70.9 23.3L72.1 26.3L73.2 28L74.5 29L77 30.1L84.9 31.1L88.7 32L89.6 32.6L93 33.7L93.7 34.4L96.2 35.2L100.2 38.7L103 40.1L105.4 40.2L108.7 38.7L109.8 37.8L112.4 34.7L113.4 32.5L113.4 30.9L112.3 29.1L111.3 25.4L111.5 23.4L112.7 21.2L115 18.8L117.1 17.3L121.5 15.2L124.7 15L126.4 13.6L127.4 13.4L128.8 13.9L131.3 13.4L131.8 14L133 14.1L134.5 15L139.8 16.5L139.8 17.8L140.3 18.2L140 19.1L139.7 18.8L139.6 19.6L140.6 20L141.4 20.9L141.5 20.7L146.3 21.4L147.8 22L147.6 22.3L148.6 22.8L152.6 23L154.3 22.6L156.5 23.2L156.9 23.5L157 24.6L158.1 26.3L158.3 27.7L160.2 28L164 26.9L165.2 26.8L173.2 28.6L174.1 28.5L176.5 29.3L177.3 29.2L177.9 30.5L178.4 30.8L180.9 31.1ZM32.6 5L31.7 6L31.5 5.7L31 6.6L30.8 5.9L30.3 5.7L29.9 6L29.6 5.4L29.7 4.2L30 4L31.4 4ZM32.9 -3.7L32.5 -3.2L31.7 -3.6ZM34.7 -4.3L33.1 -3.8L33.6 -4.6L34 -4.5L34.3 -5.3L34.7 -5.1L34.4 -4.7ZM36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><path id="lines" d="M18.9 40.7L14.6 22.3L8.3 17.7L7.9 14.6L6.1 12.1L2.9 10.7L2.6 8.5L1.4 6.4L0.8 4.4L1.0 2.0L2.1 1.0L3.3 0.6L3.8 -1.1L6.2 -2.3L7.4 -3.5L7.2 -3.8L7.7 -4.5L7.6 -6.0L8.0 -7.7L9.2 -9.4L8.1 -10.0M147.6 166.0L147.6 148.0M156.5 123.0L180.9 123.1M72.5 166.0L74.2 144.0L76.3 139.6L72.7 135.5L72.5 134.1L73.1 133.5L70.3 129.0L69.3 128.1L69.2 123.1L67.5 113.0M40.7 107.8L0.7 134.3L-8.9 143.4"/><path id="land" d="M36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><g id="nb"><text class="sea" x="88" y="14">البحر المتوسط</text><text x="22.5" y="16">تونس</text><text transform="translate(9 78) rotate(-90)">الجزائر</text><text x="34" y="133">النيجر</text><text x="95" y="145">تشاد</text><text x="161" y="153.5" style="font-size:7px">السودان</text><text transform="translate(166 78) rotate(90)">مصر</text></g><g id="marks"></g><g id="cur"><circle r="5" fill="none" stroke="#2a1710" stroke-width="1.6"/><path d="M-9 0h6M3 0h6M0-9v6M0 3v6" stroke="#2a1710" stroke-width="1.6"/></g></svg><p id="pos" class="sr" aria-live="polite"></p>
-<div aria-live="polite"><p id="res"></p><p id="fact"></p><div aria-live="off"><p id="livenote"></p><ol class="people" id="standings" hidden></ol></div></div><button id="next" hidden>المكان التالي</button></section>
+<div id="card"><div id="flip"><div class="post"><div id="pic"></div><p id="clue"></p></div><div class="post" id="back"><h3 id="placename"></h3><p id="fact"></p></div></div><button id="turn" hidden></button></div>
+<div id="mapbox"><svg id="map" viewBox="0 0 172 156" tabindex="0" role="application" aria-label="خريطة ليبيا وجيرانها. حرّك المؤشر بالأسهم، ومع Shift يتحرك أسرع، وكبّر بعلامة + وصغّر بعلامة -، واضغط Enter لتأكيد المكان"><image href="map.webp" width="172" height="156"/><path id="around" fill-rule="evenodd" d="M180.9 166L-8.9 166L-8.9 -10L32.7 -10L33.5 -9.2L32.6 -8.5L32.2 -7.9L32.2 -7.3L31.3 -6.6L31.3 -5.7L30.8 -5.3L30.9 -5L29.5 -3.6L28.7 -3.3L28.3 -2.3L27.3 -2.1L26.5 -1.2L25.7 -1.1L24.3 -0.3L23.2 1.3L23.8 3.5L26.1 6L27.5 6.5L29.5 5.9L29.7 7L29.1 7.5L29.7 8.2L31.2 7.6L31.4 7.3L31.2 6.8L31.9 6.6L33 7.5L32.9 9.4L34.7 10.1L33.2 9.9L33.1 10.2L33.6 10.9L35.9 11.1L35.2 10.4L37.7 11.8L38.3 11.9L38.2 11.5L39.6 12.1L43.7 14.5L47.4 14.9L50.5 14.2L51.3 13.8L53 13.9L55 14.9L57.2 15L60.4 15.8L62.9 17.7L65.2 18.4L69.3 19L70.2 19.8L71 21.2L70.9 23.3L72.1 26.3L73.2 28L74.5 29L77 30.1L84.9 31.1L88.7 32L89.6 32.6L93 33.7L93.7 34.4L96.2 35.2L100.2 38.7L103 40.1L105.4 40.2L108.7 38.7L109.8 37.8L112.4 34.7L113.4 32.5L113.4 30.9L112.3 29.1L111.3 25.4L111.5 23.4L112.7 21.2L115 18.8L117.1 17.3L121.5 15.2L124.7 15L126.4 13.6L127.4 13.4L128.8 13.9L131.3 13.4L131.8 14L133 14.1L134.5 15L139.8 16.5L139.8 17.8L140.3 18.2L140 19.1L139.7 18.8L139.6 19.6L140.6 20L141.4 20.9L141.5 20.7L146.3 21.4L147.8 22L147.6 22.3L148.6 22.8L152.6 23L154.3 22.6L156.5 23.2L156.9 23.5L157 24.6L158.1 26.3L158.3 27.7L160.2 28L164 26.9L165.2 26.8L173.2 28.6L174.1 28.5L176.5 29.3L177.3 29.2L177.9 30.5L178.4 30.8L180.9 31.1ZM32.6 5L31.7 6L31.5 5.7L31 6.6L30.8 5.9L30.3 5.7L29.9 6L29.6 5.4L29.7 4.2L30 4L31.4 4ZM32.9 -3.7L32.5 -3.2L31.7 -3.6ZM34.7 -4.3L33.1 -3.8L33.6 -4.6L34 -4.5L34.3 -5.3L34.7 -5.1L34.4 -4.7ZM36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><path id="lines" d="M18.9 40.7L14.6 22.3L8.3 17.7L7.9 14.6L6.1 12.1L2.9 10.7L2.6 8.5L1.4 6.4L0.8 4.4L1.0 2.0L2.1 1.0L3.3 0.6L3.8 -1.1L6.2 -2.3L7.4 -3.5L7.2 -3.8L7.7 -4.5L7.6 -6.0L8.0 -7.7L9.2 -9.4L8.1 -10.0M147.6 166.0L147.6 148.0M156.5 123.0L180.9 123.1M72.5 166.0L74.2 144.0L76.3 139.6L72.7 135.5L72.5 134.1L73.1 133.5L70.3 129.0L69.3 128.1L69.2 123.1L67.5 113.0M40.7 107.8L0.7 134.3L-8.9 143.4"/><path id="land" d="M36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><g id="nb"><text class="sea" x="88" y="14">البحر المتوسط</text><text x="22.5" y="16">تونس</text><text transform="translate(9 78) rotate(-90)">الجزائر</text><text x="43" y="132">النيجر</text><text x="95" y="145">تشاد</text><text x="161" y="153.5" style="font-size:calc(7px*var(--k,1))">السودان</text><text transform="translate(166 78) rotate(90)">مصر</text></g><g id="marks"></g><g id="cur"><circle r="5" fill="none" stroke="#2a1710" stroke-width="1.6"/><path d="M-9 0h6M3 0h6M0-9v6M0 3v6" stroke="#2a1710" stroke-width="1.6"/></g></svg><div id="zoom"><button id="zin" aria-label="تكبير الخريطة">+</button><button id="zout" aria-label="تصغير الخريطة">−</button></div></div><p id="pos" class="sr" aria-live="polite"></p>
+<p class="sr" id="spoken" aria-live="polite"></p><button id="ok" hidden>تأكيد المكان</button><p id="res"></p><p id="streak"></p><div><p id="livenote"></p><div id="reacthere"></div><ol class="people" id="standings" hidden></ol></div><button id="next" hidden>المكان التالي</button></section>
 <section id="end" hidden><p id="rank"></p><h2 id="score"></h2><p id="acc"></p><p id="versus" hidden></p>
-<div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة أخرى</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
+<div id="liveend" hidden><p id="place"></p><div id="podium" hidden></div><ol class="people" id="finals"></ol><div id="reactend"><div id="react" role="group" aria-label="ردود سريعة"></div></div><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة أخرى</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
 <div id="sharebox"><p>تحدَّ صديقك بالأماكن نفسها:</p><div class="row"><a id="wa" target="_blank" rel="noopener">أرسل عبر واتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات التي مررت بها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
 <div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة ليظهر اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
 <details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس، وصورة زليتن مع زيادة إضاءتها. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عبر <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. والمساحات الخضراء في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
@@ -225,7 +243,7 @@ const HOME="https://zromly.github.io/wain-fi-libya/"; // عنوان اللعبة
 const pts=n=>n+(n%100>2&&n%100<11?" نقاط":" نقطة");
 const N=6; // عدد الأماكن في الجولة
 const RANKS=[[.85,"ابن البلد"],[.65,"دليل الصحراء"],[.35,"رحّال"],[0,"ضيف"]];
-let q=[],i=0,total=0,acc=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
+let q=[],i=0,total=0,acc=0,run=0,bonus=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
 try{muted=localStorage.getItem("muted")==="1"}catch(e){}
 try{const saved=JSON.parse(localStorage.getItem("lb3")),eight=JSON.parse(localStorage.getItem("lb2"));
 // النتائج القديمة كانت من 8 أماكن: نحوّلوها لنسبة 6 باش المقارنة تكون عادلة
@@ -236,57 +254,111 @@ if(saved)boards=saved;else if(eight)for(const k in boards)boards[k]=(eight[k]||[
 let audio;
 function tone(notes,type="sine",vol=.12){if(muted)return;try{audio=audio||new AudioContext();audio.resume();
 for(const[f,at,len]of notes){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}}catch(e){}}
-const sound={near:()=>tone([[180,.3,.08],[523,.4,.15],[659,.5,.15],[784,.6,.3]]),mid:()=>tone([[180,.3,.08],[440,.4,.15],[523,.5,.25]]),far:()=>tone([[180,.3,.08],[260,.4,.2],[196,.55,.35]]),late:()=>tone([[220,0,.2],[165,.2,.4]],"triangle"),tick:()=>tone([[880,0,.05]],"square",.03),end:()=>tone([[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]])};
+const sound={near:()=>tone([[523,0,.15],[659,.1,.15],[784,.2,.3]]),mid:()=>tone([[440,0,.15],[523,.1,.25]]),far:()=>tone([[260,0,.2],[196,.15,.35]]),late:()=>tone([[220,0,.2],[165,.2,.4]],"triangle"),tick:()=>tone([[880,0,.05]],"square",.03),perfect:()=>tone([[523,0,.12],[659,.1,.12],[784,.2,.12],[1047,.3,.18],[1319,.42,.45]]),pop:()=>tone([[740,0,.07],[988,.06,.12]],"sine",.07),end:()=>tone([[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]])};
 function showMute(){$("mute").textContent=muted?"تشغيل الصوت":"كتم الصوت"}
 
 // رابط التحدي: ‎#c1-e-010203040506-5944‎ = النسخة، الوضع، أرقام الأماكن، النتيجة. الروابط القديمة فيها 8 أماكن ومازالت تخدم.
-const MAX=(h,n)=>n*(h?1150:1000);
-function readDare(){const m=/^#c1-([eh])-(\d{12}|\d{16})-(\d{1,4})$/.exec(location.hash);if(!m)return null;
-const ids=m[2].match(/../g).map(Number),score=+m[3],h=m[1]==="h";
-return new Set(ids).size===ids.length&&ids.every(n=>n<L.length)&&score<=MAX(h,ids.length)?{hard:h,ids,score}:null}
+// c2 فيه نقاط سلسلة الدقة. روابط c1 انحسبت بدونها، فتتلعب بدونها باش المقارنة تكون عادلة.
+const STREAK=200,MAX=(h,n)=>n*(h?1150:1000);
+function readDare(){const m=/^#c([12])-([eh])-(\d{12}|\d{16})-(\d{1,4})$/.exec(location.hash);if(!m||m[1]==="2"&&m[3].length!==12)return null;
+const v=+m[1],ids=m[3].match(/../g).map(Number),score=+m[4],h=m[2]==="h";
+return new Set(ids).size===ids.length&&ids.every(n=>n<L.length)&&score<=MAX(h,ids.length)+(v===2?STREAK*(ids.length-2):0)?{v,hard:h,ids,score}:null}
 function dareBase(){let base=HOME;try{if(self===top&&/^https?:$/.test(location.protocol))base=location.origin+location.pathname}catch(e){}return base}
-function dareLink(){return dareBase()+"#c1-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
+function dareLink(){return dareBase()+"#c"+(playingDare?.v||2)+"-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
 const mode=h=>h?"تحدي 15 ثانية":"رحلة هادئة";
 function showDare(){dare=readDare();$("dare").hidden=!dare;if(dare)$("daretext").textContent="تحدّاك صديقك! جمع "+pts(dare.score)+" في وضع «"+mode(dare.hard)+"». هل تستطيع التغلب عليه في الأماكن نفسها؟"}
 
 function show(name){screen=name;for(const k of["start","lobby","game","end"])$(k).hidden=k!==name;document.body.classList.toggle("playing",name==="game");$("exit").hidden=name!=="game";if(name!=="game"&&$("leave").open)$("leave").close()}
 function draw(){const empty=!boards.easy.length&&!boards.hard.length;$("none").hidden=!empty;$("boards").hidden=empty;for(const k in boards)$("board-"+k).replaceChildren(...boards[k].map(b=>{const l=document.createElement("li");l.textContent=b[0]+": "+b[1];return l}))}
-function ask(){done=false;clearInterval(timer);$("count").textContent="المكان "+(i+1)+" من "+q.length;$("pts").textContent=pts(total);$("pic").innerHTML=picture(q[i]);if(i<q.length-1&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="حدّد المكان على الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<q.length-1?"المكان التالي":"شاهد النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
-if(hard&&!live){left=150;clock();timer=setInterval(()=>{left--;clock();if(left<=0)answer(null);else if(left<=50&&left%10===0)sound.tick()},100)}}
+function ask(){done=false;clearInterval(timer);$("count").textContent="المكان "+(i+1)+" من "+q.length;$("pts").textContent=pts(total);$("pic").innerHTML=picture(q[i]);if(i<q.length-1&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];clearTimeout(ding);flight++;setView(0,0,W);pend=null;$("ok").hidden=true;$("card").classList.remove("turned");$("turn").hidden=true;$("marks").innerHTML="";$("res").textContent="حدّد المكان على الخريطة، وكبّرها بإصبعين أو بالأزرار لدقة أعلى.";$("spoken").textContent=$("streak").textContent="";$("next").hidden=true;$("next").textContent=i<q.length-1?"المكان التالي":"شاهد النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
+if(hard&&!live){left=150;clock();timer=setInterval(()=>{left--;clock();if(left<=0)answer(pend);else if(left<=50&&left%10===0)sound.tick()},100)}}
 function clock(){$("time").style.width=left/1.5+"%";$("secs").textContent=Math.ceil(left/10)+" ث";$("clock").classList.toggle("hurry",left<=50)}
-const pinAt=p=>`<g class="drop"><path transform="translate(${p.x} ${p.y})" d="M0 0C-1.5-4-4-5.500-4-8.500a4 4 0 0 1 8 0C4-5.500 1.500-4 0 0z" fill="#a8431f" stroke="#fff" stroke-width=".6"/><circle cx="${p.x}" cy="${p.y-8.5}" r="1.400" fill="#fff"/></g>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+// كل علامة تقعد بنفس حجمها على الشاشة مهما كبرت الخريطة: ‎--k‎ هو عكس التكبير
+const at=(p,inner)=>`<g class="at" style="--x:${p.x}px;--y:${p.y}px">${inner}</g>`;
+const pinAt=(p,drop=true)=>at(p,`<g id="pin" ${drop?'class="drop"':""}><path d="M0 0C-1.5-4-4-5.500-4-8.500a4 4 0 0 1 8 0C4-5.500 1.500-4 0 0z" fill="#a8431f" stroke="#fff" stroke-width=".6"/><circle cy="-8.5" r="1.400" fill="#fff"/></g>`);
+
+// ===== التكبير والتحريك =====
+const W=172,H=156,ZOOM=6,mapEl=$("map"),fitIn=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+let view={x:0,y:0,w:W},pend=null,flight=0,ding;
+function setView(x,y,w){w=fitIn(w,W/ZOOM,W);const h=w*H/W;view={x:fitIn(x,0,W-w),y:fitIn(y,0,H-h),w};
+mapEl.setAttribute("viewBox",[view.x,view.y,w,h].map(n=>+n.toFixed(3)).join(" "));mapEl.style.setProperty("--k",w/W);mapEl.classList.toggle("close",w<W);$("zin").disabled=w<=W/ZOOM+.01;$("zout").disabled=w>=W}
+function fly(to,ms=500){const from={...view},t0=performance.now(),me=++flight;if(calm.matches)return setView(to.x,to.y,to.w);
+(function step(){if(me!==flight)return;const t=Math.min(1,(performance.now()-t0)/ms),e=t*t*(3-2*t);setView(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,from.w+(to.w-from.w)*e);if(t<1)requestAnimationFrame(step)})()}
+// نقطة الخريطة m تقعد في نفس مكانها على الشاشة بعد التكبير
+const around=(m,w)=>{w=fitIn(w,W/ZOOM,W);const f=w/view.w;return{x:m.x-(m.x-view.x)*f,y:m.y-(m.y-view.y)*f,w}};
+const middle=()=>pend||{x:view.x+view.w/2,y:view.y+view.w*H/W/2};
+const toMap=(x,y)=>{const r=mapEl.getBoundingClientRect(),f=view.w/r.width;return{x:view.x+(x-r.left)*f,y:view.y+(y-r.top)*f}};
+function place(p,drop=true){pend={x:fitIn(p.x,0,W),y:fitIn(p.y,0,H)};$("marks").innerHTML=pinAt(pend,drop);
+if($("ok").hidden){$("ok").hidden=false;$("res").textContent="يمكنك نقل الدبوس قبل التأكيد.";$("ok").scrollIntoView({block:"nearest",behavior:calm.matches?"auto":"smooth"})}}
+const grabs=(x,y)=>{if(!pend)return false;const r=mapEl.getBoundingClientRect(),f=r.width/view.w,dx=x-r.left-(pend.x-view.x)*f,dy=y-r.top-(pend.y-view.y)*f;return Math.abs(dx)<24&&dy>-44&&dy<16};
+const fingers=new Map;let hand=null;
+const spread=()=>{const[a,b]=[...fingers.values()];return{d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+mapEl.addEventListener("pointerdown",e=>{if(done||e.button)return;try{mapEl.setPointerCapture(e.pointerId)}catch(_){}flight++;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(fingers.size===1)hand={mode:"tap",grab:grabs(e.clientX,e.clientY),x:e.clientX,y:e.clientY,view:{...view},pin:pend&&{...pend}};
+else if(fingers.size===2){const g=spread();hand={mode:"pinch",d:g.d,w:view.w,m:toMap(g.x,g.y)}}else hand={mode:"none"}});
+mapEl.addEventListener("pointermove",e=>{if(!fingers.has(e.pointerId)||!hand||done)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+const r=mapEl.getBoundingClientRect();
+if(hand.mode==="pinch"){const g=spread(),w=fitIn(hand.w*hand.d/g.d,W/ZOOM,W),f=w/r.width;return setView(hand.m.x-(g.x-r.left)*f,hand.m.y-(g.y-r.top)*f,w)}
+const dx=e.clientX-hand.x,dy=e.clientY-hand.y,f=view.w/r.width;
+if(hand.mode==="tap"&&Math.hypot(dx,dy)>(e.pointerType==="mouse"?4:9))hand.mode=hand.grab?"pin":view.w<W?"pan":"none";
+if(hand.mode==="pin")place({x:hand.pin.x+dx*f,y:hand.pin.y+dy*f},false);else if(hand.mode==="pan")setView(hand.view.x-dx*f,hand.view.y-dy*f,view.w)});
+for(const k of["pointerup","pointercancel"])mapEl.addEventListener(k,e=>{if(!fingers.delete(e.pointerId))return;if(k==="pointerup"&&hand?.mode==="tap"&&!done)place(toMap(e.clientX,e.clientY));hand=fingers.size?{mode:"none"}:null});
+// الصبع الواحد ينزّل الصفحة عادي، إلا لو الخريطة مكبّرة أو يسحب في الدبوس
+mapEl.addEventListener("touchstart",e=>{if(!done&&(e.touches.length>1||view.w<W||grabs(e.touches[0].clientX,e.touches[0].clientY)))e.preventDefault()},{passive:false});
+mapEl.addEventListener("gesturestart",e=>e.preventDefault());
+mapEl.addEventListener("wheel",e=>{if(done||!e.ctrlKey&&view.w>=W&&(e.deltaY>0||scrollY>0))return;e.preventDefault();flight++;const v=around(toMap(e.clientX,e.clientY),view.w*Math.exp(fitIn(e.deltaY,-60,60)*(e.ctrlKey?.012:.005)));setView(v.x,v.y,v.w)},{passive:false});
+const nudge=f=>{if(!done)fly(around(middle(),view.w*f),220)};
+$("zin").onclick=()=>nudge(.5);$("zout").onclick=()=>nudge(2);$("ok").onclick=()=>{if(pend&&!done)answer(pend)};
+$("turn").onclick=()=>showFact(!$("card").classList.contains("turned"));
+function showFact(on){$("card").classList.toggle("turned",on);$("turn").textContent=on?"الصورة":"المعلومة"}
+// بعد الإجابة: الكاميرا تجمع الدبوس والمكان الصحيح في إطار واحد
+function frame(p,x,y){if(!p)return{x:0,y:0,w:W};const w=fitIn(Math.max(Math.abs(p.x-x)*1.6,Math.abs(p.y-y)*1.6*W/H)+48,W/3,W);if(w>130)return{x:0,y:0,w:W};
+return{x:fitIn((p.x+x)/2-w/2,0,W-w),y:fitIn((p.y+y)/2-w*H/W/2,0,H-w*H/W),w}}
+const party=()=>Array.from({length:30},(_,n)=>{const a=n/30*6.283+Math.random()*.2,d=16+Math.random()*26;return`<rect class="bit" x="-1" y="-1.6" width="2" height="3.2" rx=".4" fill="${["#ecc77f","#a8431f","#fff","#1e7d46","#2f8fa3"][n%5]}" style="--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d).toFixed(1)}px;--turn:${Math.round(Math.random()*720-360)}deg"/>`}).join("");
+function countUp(el,to){if(calm.matches||!to)return;const t0=performance.now()+250,me=flight;el.textContent="دقتك 0%";
+(function step(){if(!el.isConnected)return;const t=fitIn((performance.now()-t0)/750,0,1);el.textContent="دقتك "+Math.round(to*(1-(1-t)**3))+"%";if(t<1)requestAnimationFrame(step)})()}
 // الدقة: لين 15 كم 100%، وبعدها تنقص لين 0% عند 500 كم. النقاط ماشية معاها: كل 1% بـ10 نقاط.
 const accuracy=()=>Math.floor(acc/q.length/10);
 const nearness=km=>Math.min(1000,Math.max(0,Math.round((500-km)/.485)));
-function answer(p){if(done)return;if(live&&!live.open)return lockPick(p);done=true;clearInterval(timer);const[n,,lo,la,,fact]=q[i],[x,y]=P(lo,la);let s=0,word="انتهى الوقت",cls="far",msg="";
-let m=`<circle ${p?'class="late"':""} cx="${x}" cy="${y}" r="3" fill="#1e7d46" stroke="#fff"/>`;
-if(p){const km=Math.round(dist(...geo(p),lo,la));s=nearness(km);const pct=Math.floor(s/10);acc+=s;if(hard)s+=Math.round(left*s/1000);msg="على بعد نحو "+km+" كم، ";cls=pct>=90?"near":pct>=50?"mid":"far";word=pct?"دقتك "+pct+"%":"بعيد";sound[cls]();
-m=`<line class="late" x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}" stroke="#0f3a4a" stroke-dasharray="2"/>`+m+pinAt(p)}else sound.late();
-total+=s;$("marks").innerHTML=m;label(n,x,y,p);$("game").classList.add("done");$("pts").textContent=pts(total);const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);$("fact").textContent=fact;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
+function answer(p){if(done)return;if(live&&!live.open)return lockPick(p);done=true;hand=null;fingers.clear();clearInterval(timer);const[n,,lo,la,,fact]=q[i],[x,y]=P(lo,la),to=frame(p,x,y);let s=0,pct=0,extra=0,word="انتهى الوقت",cls="far",msg="";
+const spot=at({x,y},(p?'<circle class="ring" r="3"/>':"")+`<circle ${p?'class="hit"':""} r="3" fill="#1e7d46" stroke="#fff"/>`);let m=spot;
+if(p){const km=Math.round(dist(...geo(p),lo,la));s=nearness(km);pct=Math.floor(s/10);acc+=s;if(hard)s+=Math.round(left*s/1000);msg="على بعد نحو "+km+" كم، ";cls=pct>=90?"near":pct>=50?"mid":"far";word=pct?"دقتك "+pct+"%":"بعيد";
+const line=`pathLength="1" x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}" stroke-linecap="round"`;
+m=`<line class="draw" ${line} style="stroke:#fff;stroke-width:calc(2.2px*var(--k,1))"/><line class="draw" ${line} style="stroke:#0f3a4a;stroke-width:calc(1px*var(--k,1))"/>`+spot+pinAt(p,false)+(pct===100?at({x,y},party()):"")}
+// سلسلة الدقة: من ثالث إجابة متتالية بدقة 80% أو أكثر، كل إجابة تزيد 200 نقطة
+run=pct>=80?run+1:0;const counts=!playingDare||playingDare.v===2;if(counts&&run>=3){extra=STREAK;bonus+=extra}
+$("streak").textContent=!counts?"":extra?"سلسلة الدقة: "+run+" إجابات متتالية، +"+extra+" نقطة إضافية!":run===2&&i<q.length-1?"إجابتان دقيقتان متتاليتان. الثالثة بـ"+STREAK+" نقطة إضافية!":"";
+ding=setTimeout(()=>{if(!p)sound.late();else if(pct===100)sound.perfect();else sound[cls]()},p&&!calm.matches?850:0);
+total+=s+extra;$("marks").innerHTML=m;fly(to);label(n,x,y,p,to);$("game").classList.add("done");$("ok").hidden=true;$("pts").textContent=pts(total);const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);countUp(b,pct);
+$("placename").textContent=n;$("fact").textContent=fact;$("spoken").textContent=word+". "+n+"، "+msg+"+"+s+". "+$("streak").textContent+" "+fact;showFact(true);$("turn").hidden=false;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
 // اسم المكان جنب النقطة: أول موضع داخل الخريطة ما يغطيش الدبوس
-function label(n,x,y,p){const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.textContent=n;if(p)t.setAttribute("class","late");$("marks").append(t);
-const w=t.getBBox().width/2+1.5,mx=Math.min(171.5-w,Math.max(w+.5,x)),spots=[[mx,y+12],[mx,y-6],[x+w+5,y+3],[x-w-5,y+3]];
-const free=([cx,cy])=>cx-w>0&&cx+w<172&&cy<154&&cy-9>0&&!(p&&cx-w<p.x+5&&cx+w>p.x-5&&cy-10<p.y+1&&cy+3>p.y-13.5);
-const[cx,cy]=spots.find(free)||spots[0];t.setAttribute("x",cx);t.setAttribute("y",cy)}
+function label(n,x,y,p,v){const g=document.createElementNS("http://www.w3.org/2000/svg","g"),t=document.createElementNS("http://www.w3.org/2000/svg","text");g.setAttribute("class","at");g.style.cssText=`--x:${x}px;--y:${y}px`;t.textContent=n;if(p)t.setAttribute("class","late");g.append(t);$("marks").append(g);
+// كل الحساب بوحدات الشاشة، والنقطة هي الصفر
+const k=v.w/W,L0=(v.x-x)/k,R0=L0+W,T0=(v.y-y)/k,B0=T0+H,px=p&&(p.x-x)/k,py=p&&(p.y-y)/k;
+const w=t.getBBox().width/2+1.5,mx=Math.min(R0-.5-w,Math.max(L0+w+.5,0)),spots=[[mx,12],[mx,-6],[w+5,3],[-w-5,3]];
+const inside=([cx,cy])=>cx-w>L0&&cx+w<R0&&cy<B0-2&&cy-9>T0,free=c=>inside(c)&&!(p&&c[0]-w<px+5&&c[0]+w>px-5&&c[1]-10<py+1&&c[1]+3>py-13.5);
+const[cx,cy]=spots.find(free)||spots.find(inside)||spots[0];t.setAttribute("x",cx);t.setAttribute("y",cy)}
 // اللعب بلوحة المفاتيح
 let keys=false,cur={x:80,y:70};
 function focusMap(){$("map").classList.add("keys");moveCur(0,0);$("map").focus({preventScroll:true})}
-function moveCur(dx,dy){cur={x:Math.min(170,Math.max(2,cur.x+dx)),y:Math.min(154,Math.max(2,cur.y+dy))};$("cur").setAttribute("transform",`translate(${cur.x} ${cur.y})`)}
-function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=acc=0;show("game");ask();scrollTo(0,0)}
+function moveCur(dx,dy){cur={x:Math.min(170,Math.max(2,cur.x+dx)),y:Math.min(154,Math.max(2,cur.y+dy))};const h=view.w*H/W,m=view.w/10;if(view.w<W)setView(fitIn(view.x,cur.x-view.w+m,cur.x-m),fitIn(view.y,cur.y-h+m,cur.y-m),view.w);
+$("cur").setAttribute("transform",`translate(${cur.x} ${cur.y}) scale(${view.w/W})`)}
+function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=acc=run=bonus=0;show("game");ask();scrollTo(0,0)}
 function finish(){
 // جولات التحدي ما تدخلش لوحة الترتيب، لأن أماكنها معروفة وممكن تتعاود
 if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb3",JSON.stringify(boards))}catch(e){}draw()}
 sound.end();results();scrollTo(0,0)}
-function results(){const rank=RANKS.find(r=>total>=r[0]*MAX(hard,q.length))[1];
-$("rank").textContent=rank;$("score").textContent="مجموعك "+pts(total);$("acc").textContent="متوسط دقتك "+accuracy()+"%";
+function results(){const rank=RANKS.find(r=>total-bonus>=r[0]*MAX(hard,q.length))[1];
+$("rank").textContent=rank;$("score").textContent="مجموعك "+pts(total);$("acc").textContent="متوسط دقتك "+accuracy()+"%"+(bonus?"، وكسبت "+bonus+" نقطة من سلسلة الدقة":"");
 $("liveend").hidden=!live;$("sharebox").hidden=$("againrow").hidden=!!live;$("versus").hidden=!playingDare;if(playingDare){const d=total-playingDare.score;$("versus").textContent=(d>0?"تغلبت على صديقك بفارق "+pts(d)+"!":d<0?"تغلب عليك صديقك بفارق "+pts(-d)+".":"تعادلتما! حصلتما على النتيجة نفسها.")+" نتيجته "+playingDare.score+"."}
 $("wa").href="https://wa.me/?text="+encodeURIComponent(message(rank));$("said").textContent="";$("link").hidden=true;$("link").value=message(rank);
 $("album").innerHTML=q.map(l=>`<div class="post">${picture(l).replace("صورة المكان المطلوب",l[0])}<p>${l[0]}</p></div>`).join("");show("end")}
 const message=rank=>"جمعت "+pts(total)+" بدقة "+accuracy()+"% في لعبة «أين في ليبيا؟» ولقبي «"+rank+"». هل تستطيع التغلب عليّ في الأماكن نفسها؟ "+dareLink();
 
 $("easy").onclick=()=>start(false);$("hard").onclick=()=>start(true);$("accept").onclick=()=>start(dare.hard,dare);
-$("map").onclick=e=>answer(new DOMPoint(e.clientX,e.clientY).matrixTransform($("map").getScreenCTM().inverse()));
-$("map").onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],k=e.shiftKey?8:2;
+$("map").onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],k=(e.shiftKey?8:2)*view.w/W,z={"+":.5,"=":.5,"-":2}[e.key];
+if(z&&!done){e.preventDefault();const v=around(cur,view.w*z);setView(v.x,v.y,v.w);moveCur(0,0);return}
 if(d&&!done){e.preventDefault();$("map").classList.add("keys");moveCur(d[0]*k,d[1]*k);$("pos").textContent="عرض "+geo(cur)[1].toFixed(1)+"، طول "+geo(cur)[0].toFixed(1)}
 else if((e.key==="Enter"||e.key===" ")&&!e.repeat&&!done){e.preventDefault();$("map").classList.contains("keys")?answer({...cur}):focusMap()}};
 addEventListener("keydown",e=>{if(["Tab","Enter"," "].includes(e.key)||e.key.startsWith("Arrow"))keys=true},true);
@@ -301,8 +373,8 @@ addEventListener("hashchange",()=>{if(live)return;showCode();showDare();if(dare)
 
 // ===== الغرف =====
 // كل تلفون ينشر حالته (presence) في غرفة اسمها من الكود. المضيف ينشر الأماكن ولحظة البداية،
-// وبعدها كل تلفون يمشي بنفس التوقيت من عنده: 15 ثانية لعب، 5 ثواني للنتيجة، وبعدها المكان الجاي.
-const ROUND=15000,REVEAL=5000,CYCLE=ROUND+REVEAL;
+// وبعدها كل تلفون يمشي بنفس التوقيت من عنده: 15 ثانية لعب، 7 ثواني للنتيجة، وبعدها المكان الجاي.
+const ROUND=15000,REVEAL=7000,CYCLE=ROUND+REVEAL;
 let live=null,connecting=false;
 const digits=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"").slice(0,6);
 const sleep=ms=>new Promise(f=>setTimeout(f,ms));
@@ -326,7 +398,7 @@ live.offs.push(ch.onPeers(sync,lost),ch.onConnection(c=>{if(live){live.online=c;
 live.lobbyTimer=setInterval(lobbyTick,200);
 $("bigcode").textContent=code.slice(0,3)+" "+code.slice(3);$("lobbysaid").textContent="";$("wainv").href="https://wa.me/?text="+encodeURIComponent(invite());say("");show("lobby");scrollTo(0,0);sync()
 }catch(e){ch?.leave().catch(()=>{});live=null;const c=e?.code;say(MSG[c]||(["not_granted","not_permitted","revoked","capability_disabled","capability_removed"].includes(c)?MSG.off:MSG.net))}finally{connecting=false}}
-function leaveRoom(){if(!live)return;const l=live;live=null;clearInterval(l.lobbyTimer);clearInterval(l.timer);l.offs.forEach(f=>f());l.ch.leave().catch(()=>{})}
+function leaveRoom(){if(!live)return;const l=live;live=null;$("standings").hidden=$("reacthere").hidden=true;$("livenote").textContent="";clearInterval(l.lobbyTimer);clearInterval(l.timer);l.offs.forEach(f=>f());l.ch.leave().catch(()=>{})}
 const invite=()=>"العب معي مباشرة في لعبة «أين في ليبيا؟». رمز الغرفة: "+live.code+" "+dareBase()+"#r-"+live.code;
 function showCode(){const m=/^#r-(\d{6})$/.exec(location.hash);if(m){openJoin(true);$("code").value=m[1];say("دعاك صديقك إلى غرفته. اكتب اسمك ثم اضغط «انضم».")}}
 function openJoin(on){$("joinbox").hidden=!on;$("openjoin").setAttribute("aria-expanded",on)}
@@ -334,13 +406,24 @@ function openJoin(on){$("joinbox").hidden=!on;$("openjoin").setAttribute("aria-e
 // وصلت حالة جديدة من الغرفة
 function sync(){if(!live)return;const peers=live.ch.peers().filter(p=>p.kind!=="agent"&&typeof p.presence.name==="string"),here=new Set;
 for(const p of peers){here.add(p.peer);const x=p.presence;
-live.people.set(p.peer,{name:x.name.trim().slice(0,20)||"لاعب",g:x.g,total:Number.isFinite(x.total)?Math.min(9200,Math.max(0,Math.round(x.total))):0,lock:x.lock,me:p.sameTab,here:true});}
+live.people.set(p.peer,{name:x.name.trim().slice(0,20)||"لاعب",g:x.g,total:Number.isFinite(x.total)?Math.min(9200,Math.max(0,Math.round(x.total))):0,lock:x.lock,me:p.sameTab,here:true,cd:x.cd,...heard(live.people.get(p.peer),x.cd)});}
 for(const[k,v]of live.people)if(!here.has(k)){if(live.g&&v.g===live.g)v.here=false;else live.people.delete(k)}
 if(!live.host){const boss=live.ch.peers().find(p=>p.peer===live.boss);if(!boss)live.bossGone=live.bossGone||Date.now();else{live.bossGone=0;const x=boss.presence;
 const st=okState(x.st)?x.st:null,key=st?st.g+":"+st.r:"-";
 // اللي ينضم والجولة ماشية يستنى بداية المكان الجاي، باش وقته يتطابق مع الباقي
 if(live.seen===null)live.seen=key;else if(key!==live.seen){live.seen=key;if(st&&st.g!==live.g&&st.r<N)liveStart(st.g,st.ids,st.r)}}}
 paint()}
+// الردود السريعة: خانة cd في قاعدة البيانات = رقم متسلسل × 10 + رقم الرد. الرقم المتسلسل باش نفس الرد يتبعت مرتين.
+const REPLIES=["أحسنت!","كدت تصيب!","مذهل!","حظًا أوفر!"],SAY=3500;
+function heard(old,cd){const text=Number.isInteger(cd)&&REPLIES[cd%10];if(!old)return{};if(!text||cd===old.cd)return{says:old.says,saidAt:old.saidAt};setTimeout(paint,SAY+50);if(!old.me)sound.pop();return{says:text,saidAt:Date.now()}}
+function bubble(p){if(!p.says||Date.now()-p.saidAt>SAY)return null;const e=document.createElement("span");e.className="said";e.textContent=p.says;e.style.animationDelay=p.saidAt-Date.now()+"ms";return e}
+let replyNo=Math.floor(Math.random()*9000);
+$("react").append(...REPLIES.map((t,n)=>{const b=document.createElement("button");b.className="ghost";b.textContent=t;b.onclick=()=>{if(!live)return;replyNo=(replyNo+1)%10000;send({cd:replyNo*10+n});for(const x of $("react").children)x.disabled=true;setTimeout(()=>{for(const x of $("react").children)x.disabled=false},1200)};return b}));
+// منصة أول ثلاثة. الترتيب في الصفحة: الأول، الثاني، الثالث، والعرض يحط الأول في الوسط.
+function podium(rank){const el=$("podium");el.hidden=rank.length<2;if(el.hidden)return;const fresh=live.podium!==live.g;if(fresh){live.podium=live.g;live.podiumAt=Date.now()}
+const key=JSON.stringify([live.g,rank.slice(0,3).map(p=>[p.name,p.total,p.here,p.me,p.says&&Date.now()-p.saidAt<=SAY&&p.saidAt])]);if(!fresh&&key===live.podKey)return;live.podKey=key;el.classList.toggle("fresh",Date.now()-live.podiumAt<1800);const late=Date.now()-live.podiumAt;
+el.replaceChildren(...rank.slice(0,3).map((p,n)=>{const no=1+rank.filter(o=>o.total>p.total).length,d=document.createElement("div"),who=document.createElement("div"),sm=document.createElement("small"),st=document.createElement("div"),say=bubble(p);
+d.style.cssText=`order:${[2,1,3][n]};--h:${[104,76,54][no-1]}px;--d:${[900,500,100][n]-late}ms`;if(p.me)d.className="me";if(!p.here)d.classList.add("gone");who.className="who";who.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");sm.textContent=pts(p.total);st.className="step";st.textContent=no;if(say)d.append(say);d.append(who,sm,st);return d}))}
 const others=()=>[...live.people.values()].filter(p=>!p.me&&p.here);
 
 function lobbyTick(){if(!live||screen!=="lobby")return;paint()}
@@ -348,7 +431,7 @@ function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.key
 liveStart(live.g+1,ids.slice(0,N),0)}
 function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false});
 for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
-hard=true;playingDare=null;total=acc=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
+hard=true;playingDare=null;total=acc=run=bonus=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
 send(live.host?{g,total:0,lock:-1,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
 function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(N,Math.floor(el/CYCLE)),showing=k<N&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
 if(at!==live.at){const before=live.at;live.at=at;if(before.endsWith("p"))reveal();
@@ -357,17 +440,17 @@ if(!showing||before!==k+"p"){i=k;live.pick=null;live.open=false;ask();if(live.ho
 paint()}
 if(!showing){const was=Math.ceil(left/10);left=Math.ceil((ROUND-el%CYCLE)/100);clock();const now=Math.ceil(left/10);if(now!==was&&now<=5&&!done)sound.tick()}
 else $("livenote").textContent=(k<N-1?"المكان التالي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
-function lockPick(p){done=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p);$("res").textContent="حُفظ اختيارك. ننتظر انتهاء الوقت";tone([[180,.3,.08]]);send({lock:i});paint()}
-function reveal(){live.open=true;done=false;left=live.pick?live.pick.left:0;answer(live.pick);const me=[...live.people.values()].find(p=>p.me);if(me){me.total=total;me.g=live.g}send({total});paint();$("standings").scrollIntoView({block:"nearest"})}
-function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:N}});sound.end();results();paint();scrollTo(0,0)}
+function lockPick(p){done=true;$("ok").hidden=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p,false);$("res").textContent="حُفظ اختيارك. ننتظر انتهاء الوقت";tone([[180,.3,.08]]);send({lock:i});paint()}
+function reveal(){if(!live.pick&&pend)live.pick={...pend,left:0};$("reacthere").append($("react"));live.open=true;done=false;left=live.pick?live.pick.left:0;answer(live.pick);const me=[...live.people.values()].find(p=>p.me);if(me){me.total=total;me.g=live.g}send({total});paint();$("standings").scrollIntoView({block:"nearest"})}
+function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:N}});sound.end();$("reactend").append($("react"));results();paint();scrollTo(0,0)}
 
-function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?pts(p.total):"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
+function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?pts(p.total):"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");const say=bubble(p);li.append(a);if(say)li.append(say);li.append(b);return li}))}
 function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"انقطع الاتصال. نحاول الاتصال من جديد. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
 if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;
 $("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"معك في الغرفة الآن: "+n+". اضغط «ابدأ اللعب» عندما تستعدون.":"ننتظر انضمام أصدقائك. ستبدأ أنت اللعب بعد دخولهم."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":"+N)?"الجولة جارية. ستنضم إليهم من المكان التالي.":"أنت في الغرفة. ننتظر أن يبدأ المضيف.")}
 const rank=all.filter(p=>p.g===live.g).sort((a,b)=>b.total-a.total);
-if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"أجاب "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
-if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
+if(screen==="game"){$("standings").hidden=$("reacthere").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"أجاب "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
+if(screen==="end"){podium(rank);people($("finals"),rank.length<2?rank:rank.slice(3),true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
 $("place").textContent=place===1?(tie?"تعادل على المركز الأول!":rank.length>1?"مبارك، فزت!":"أكملت الجولة."):"مركزك "+place+" من "+rank.length;
 $("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent=off+(live.host?(n?"معك في الغرفة الآن: "+n:"لم يبقَ أحد في الغرفة."):gone?"المضيف خرج من الغرفة.":"إذا بدأ المضيف جولة أخرى فستدخلها تلقائيًا.")}}
 
@@ -382,9 +465,9 @@ setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
 
 // لو تحدثت الصفحة واللاعب في نص الجولة، يكمل من وين وقف
 const hot=window.claude?.hot;
-hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,acc,done,hard,playingDare}));
+hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,acc,run,bonus,done,hard,playingDare}));
 function boot(d){d=d||{};showMute();draw();showDare();showCode();try{$("name").value=localStorage.getItem("name")||""}catch(e){}if(d.name)$("name").value=d.name;
-if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,acc=0,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
+if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,acc=0,run=0,bonus=0,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
 if(d.screen==="end")results();else if(d.done&&++i>=q.length)finish();else{show("game");ask()}}else show("start")}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
