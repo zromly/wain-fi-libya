@@ -95,7 +95,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 <div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة ثانية</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
 <div id="sharebox"><p>تحدى صاحبك بنفس الأماكن:</p><div class="row"><a id="wa" target="_blank" rel="noopener">ابعت في الواتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات اللي مريت بيها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
 <div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة وسجّل اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
-<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عن طريق <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. الخضرة في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
+<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس، وصورة زليتن مفتّحة شوية. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عن طريق <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. الخضرة في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
 // الخريطة: 10 وحدات لكل درجة عرض، و8.9 لكل درجة طول (تقريباً نسبة المسافة الحقيقية عند خط 27)
 const P=(lo,la)=>[(lo-7.4)*8.9,(34.3-la)*10],geo=p=>[p.x/8.9+7.4,34.3-p.y/10];
 const dist=(a,b,c,d)=>{const k=Math.PI/180,h=Math.sin((d-b)*k/2)**2+Math.cos(b*k)*Math.cos(d*k)*Math.sin((c-a)*k/2)**2;return 12742*Math.asin(Math.sqrt(h))};
@@ -122,7 +122,33 @@ const L=[
 ["درنة","مدينة الوادي والشلال في الجبل الأخضر",22.64,32.76,"falls","معروفة بالياسمين والزهر."],
 ["مصراتة","مدينة تجارية وصناعية على الساحل الغربي",15.09,32.38,"city","فيها مجمع الحديد والصلب، من أكبر المصانع في البلاد."],
 ["سرت","في منتصف الساحل تقريباً",16.59,31.21,"city","خليج سرت عرفه الرومان باسم سيرتس الكبير."],
-["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركز للحركة السنوسية في القرن التاسع عشر، وفيها تولد الملك إدريس."]];
+["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركز للحركة السنوسية في القرن التاسع عشر، وفيها تولد الملك إدريس."],
+["زليتن","بين مصراتة والخمس، وفيها زاوية سيدي عبد السلام الأسمر",14.57,32.47,"city","زاويتها من أشهر مدارس تحفيظ القرآن في البلاد، وعلى اسمها الجامعة الأسمرية."],
+["زوارة","مدينة أمازيغية على البحر قرب الحدود التونسية",12.08,32.93,"city","أهلها يحتفلوا في الصيف بعيد البحر «أوسّو»."],
+["الزاوية","غرب طرابلس، وفيها مصفاة نفط كبيرة",12.73,32.75,"city","مصفاتها بدت تخدم سنة 1974، وطاقتها حوالي 120 ألف برميل في اليوم."],
+["يفرن","مدينة أمازيغية في جبل نفوسة، غرب غريان",12.53,32.06,"qasr","قريب منها، في صفيت، ضريح من زمن الرومان على شكل برج."],
+["قصر الحاج","مخزن حبوب مدوّر عند سفح جبل نفوسة",12.16,32.04,"qasr","فيه حوالي 114 غرفة تخزين، مرصوصة فوق بعضها حول ساحة وحدة."],
+["بني وليد","مدينة ورفلة، جنوب شرق طرابلس",13.98,31.75,"fort","مبنية على حافات وادي كبير معروف بأشجار الزيتون."],
+["قرزة","أضرحة من زمن الرومان وسط الصحراء، غرب خليج سرت",14.55,30.95,"columns","نقوش أضرحتها تصوّر حياة الناس وقتها: الحرث والصيد."],
+["توكرة","توخيرة الإغريقية، على الساحل بين بنغازي وطلميثة",20.58,32.53,"fort","تسمّت أرسينوي في زمن البطالمة، وكانت من آخر حصون البيزنطيين في برقة."],
+["المرج","في سهل خصيب شرق بنغازي، مكان باركي القديمة",20.83,32.49,"city","زلزال سنة 1963 دمّر المدينة القديمة، فتبنت المدينة الجديدة على بعد حوالي 5 كيلو."],
+["قصر ليبيا","قرية في الجبل الأخضر مشهورة بلوحات الفسيفساء",21.4,32.63,"columns","متحفها فيه 50 لوحة فسيفساء من القرن السادس، وحدة منهم تصوّر منارة الإسكندرية."],
+["جسر وادي الكوف","جسر عالي فوق وادي عميق في الجبل الأخضر",21.56,32.69,"arch","صمّمه المهندس الإيطالي ريكاردو موراندي، وطوله 477 متر."],
+["البيضاء","أكبر مدن الجبل الأخضر، جارة شحات",21.76,32.76,"city","في الستينات تبنت فيها مباني حكومية باش تولي عاصمة ليبيا، لكن المشروع ما كملش."],
+["سلنطة","قرية فيها معبد ليبي قديم منحوت في الصخر",21.71,32.59,"rocks","منحوتات معبدها فيها وجوه بشر وثعبان كبير، وكانت داخل كهف طاح سقفه."],
+["رأس الهلال","شلال وغابات قريبة من البحر، بين سوسة ودرنة",22.17,32.88,"falls","شلالها يجري طول السنة، وهذا نادر هلبة في ليبيا."],
+["اجدابيا","مفترق طرق بين بنغازي والواحات، قرب خليج سرت",20.23,30.76,"fort","فيها بقايا قصر فاطمي من القرن العاشر الميلادي."],
+["أوجلة","واحة فيها مسجد عتيق قبابه مخروطية",21.29,29.11,"oasis","مسجدها العتيق فيه 21 قبة من الطين والحجر، وبناه الحالي من القرن الثاني عشر."],
+["بئر حكيم","موقع معركة في الصحراء سنة 1942، جنوب غرب طبرق",23.48,31.59,"fort","صمدت فيها قوات فرنسا الحرة حوالي أسبوعين، وفي باريس جسر على اسمها."],
+["هون","مدينة في واحات الجفرة، وسط البلاد",15.95,29.13,"oasis","فيها مهرجان الخريف السياحي، يتدار كل سنة من 1996."],
+["مرزق","عاصمة فزان القديمة، وفيها قلعة ومسجد عتيق",13.92,25.92,"fort","كانت محطة كبيرة على طريق القوافل بين طرابلس وبحيرة تشاد."],
+["أم الماء","بحيرة ضيقة بين النخيل وسط رمال أوباري",13.33,26.71,"oasis","طولها حوالي 800 متر، وهي من مجموعة بحيرات مندرة."],
+["وادي متخندوش","وادي نقوش صخرية قديمة، جنوب غرب جرمة",12.17,25.76,"rocks","فيه نقوش فيلة وزرافات وتماسيح، من زمن كانت فيه الصحراء خضراء."],
+["قوس أفزجار","قوس صخري طبيعي عملاق في جبال أكاكوس",10.63,24.68,"arch","ارتفاعه أكثر من 40 متر، ونحتته عوامل الطبيعة على مر آلاف السنين."],
+["تاجوراء","على البحر شرق طرابلس، وفيها جامع مراد آغا",13.35,32.88,"city","جامعها من القرن السادس عشر، وفيه 48 عمود من مباني أقدم منه."],
+["جبل العوينات","جبل على حدود ليبيا ومصر والسودان",24.9,21.92,"rocks","ارتفاعه حوالي 1900 متر، وفيه نقوش ورسومات صخرية هلبة."],
+["البريقة","ميناء نفط على خليج سرت",19.6,30.39,"city","من مينائها طلعت أول شحنة نفط ليبية للتصدير، سنة 1961."],
+["تمسة","واحة في فزان، على طريق واو الناموس",15.8,26.37,"oasis","الطريق المعبّدة توقف عندها، وبعدها درب صحراوي طويل لواو الناموس."]];
 // صور حقيقية: رقم المكان في L، والملف photos/<رقم>.jpg، ومعاها [المصوّر، الرخصة، رابط الرخصة، صفحة الصورة]. اللي ما عندهاش صورة تطلع برسمتها.
 const PHOTOS={
 0:["Abdulaziz alkeelani", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Red_Castle_of_Tripoli.jpg"],
@@ -146,7 +172,33 @@ const PHOTOS={
 18:["Maherlink", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%B8%D8%B1_%D8%B9%D8%A7%D9%85_%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%AF%D8%B1%D9%86%D8%A9.jpg"],
 19:["أرسلها صاحب اللعبة", "", "", ""],
 20:["أرسلها صاحب اللعبة", "", "", ""],
-21:["أرسلها صاحب اللعبة", "", "", ""]};
+21:["أرسلها صاحب اللعبة", "", "", ""],
+22:["Syed Wali Peeran", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Sheikh_Abdus_Salam_al-Asmar_al-Faituri-Interior.jpg"],
+23:["فضيلة الشيخ الدكتور الطيب اجديع", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%B2%D9%88%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1.jpg"],
+24:["Tayeb2009", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Zawiya_Martyrs_Square.jpg"],
+25:["Paul Dober", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Oasis_near_Yefren_-_panoramio.jpg"],
+26:["David Stanley", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Gasr_Al-Hajj.jpg"],
+27:["عبدالسلام زبيدة", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%86%D9%8A_%D9%88%D9%84%D9%8A%D8%AF_%D9%84%D9%8A%D8%A8%D9%8A%D8%A7.jpg"],
+28:["slsphotolibrary", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:35_tombs_N_A-C.jpg"],
+29:["Lxi.59", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tokra_Castle_-_Libya.jpg"],
+30:["Amanyalbadry", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Old_mosque_Marij.jpg"],
+31:["David Stanley from Nanaimo, Canada", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Mosaic_at_Qasr_Libya_(5282797141).jpg"],
+32:["Maherlink", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%B3%D8%B1_%D9%88%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D9%83%D9%88%D9%81_%D9%81%D9%8A_%D9%84%D9%8A%D8%A8%D9%8A%D8%A7.jpg"],
+33:["ليبي صح", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:The_center_of_Bayda_(Bayda,_Libya,2011-11-19).jpg"],
+34:["Maher A. A. Abdussalam", "Public domain", "https://commons.wikimedia.org/wiki/File:Slonta7.JPG", "https://commons.wikimedia.org/wiki/File:Slonta7.JPG"],
+35:["Maher27777", "Public domain", "https://commons.wikimedia.org/wiki/File:Ras_al_Helal_waterfalls_6.jpg", "https://commons.wikimedia.org/wiki/File:Ras_al_Helal_waterfalls_6.jpg"],
+36:["Yousef tdy", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Fatimid_Palace_Ajdabiya_Libya.jpg"],
+37:["محمد اهليل", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%82%D8%AF%D9%85_%D9%85%D8%B3%D8%AC%D8%AF_%D9%81%D9%8A_%D8%B4%D9%85%D8%A7%D9%84_%D8%A7%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7.jpg"],
+38:["Jerryscuba", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Bir_Hacheim_1990.jpg"],
+39:["Honlibya", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:The_oldest_town_of_Houn_%22El-Huwailah%22.jpg"],
+40:["Rashad aloua", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%82%D9%84%D8%B9%D8%A9_%D9%88_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D9%82_%D9%85%D8%B1%D8%B2%D9%82_%D9%84%D9%8A%D8%A8%D9%8A%D8%A7.jpg"],
+41:["Jürgen Büttner", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Um_el_Ma.jpg"],
+42:["ruba_ch/Rudolf Baumann", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Mathendous_giraffes.jpg"],
+43:["Abdulaziz alhasnawi", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D9%82%D9%88%D8%B3_%D8%A7%D9%81%D8%B2%D8%AC%D8%A7%D8%B1_%D8%A7%D9%83%D8%A7%D9%83%D9%88%D8%B3_%D9%84%D9%8A%D8%A8%D9%8A%D8%A7_-_%D8%A7%D9%83%D8%A8%D8%B1_%D9%82%D9%88%D8%B3_%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A.jpg"],
+44:["Bashirforlibya", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D9%85%D8%B1%D8%A7%D8%AF_%D8%A2%D8%BA%D8%A7.jpg"],
+45:["NASA/Crew member of Expedition 4", "Public domain", "https://commons.wikimedia.org/wiki/File:Jebel_Uweinat.jpg", "https://commons.wikimedia.org/wiki/File:Jebel_Uweinat.jpg"],
+46:["Sarah Issa", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Al-briga_2.jpg"],
+47:["Bernhard Holub", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tmissah_Oase.jpg"]};
 const $=id=>document.getElementById(id);
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 const G=(d,f)=>`<path d="${d}" fill="${f}"/>`;
@@ -209,7 +261,7 @@ m=`<line class="late" x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}" stroke="#0f3a4
 total+=s;$("marks").innerHTML=m;label(n,x,y,p);$("game").classList.add("done");$("pts").textContent=total+" نقطة";const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);$("fact").textContent=fact;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
 // اسم المكان جنب النقطة: أول موضع داخل الخريطة ما يغطيش الدبوس
 function label(n,x,y,p){const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.textContent=n;if(p)t.setAttribute("class","late");$("marks").append(t);
-const w=t.getBBox().width/2+1.5,spots=[[x,y+12],[x,y-6],[x+w+5,y+3],[x-w-5,y+3]];
+const w=t.getBBox().width/2+1.5,mx=Math.min(171.5-w,Math.max(w+.5,x)),spots=[[mx,y+12],[mx,y-6],[x+w+5,y+3],[x-w-5,y+3]];
 const free=([cx,cy])=>cx-w>0&&cx+w<172&&cy<154&&cy-9>0&&!(p&&cx-w<p.x+5&&cx+w>p.x-5&&cy-10<p.y+1&&cy+3>p.y-13.5);
 const[cx,cy]=spots.find(free)||spots[0];t.setAttribute("x",cx);t.setAttribute("y",cy)}
 // اللعب بلوحة المفاتيح
