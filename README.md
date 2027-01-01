@@ -8,4 +8,6 @@
 - `database.rules.json`: قواعد الحماية، تنلصق في تبويب Rules في Firebase.
 - `vendor/`: مكتبة Firebase، نسخة 13.5.1، برخصة Apache-2.0.
 
+حدود ليبيا وجيرانها من [Natural Earth](https://www.naturalearthdata.com/) بمقياس 1:10m، وهي ملكية عامة.
+
 مصادر الصور ورخصها مكتوبة داخل اللعبة، تحت لوحة الترتيب.
