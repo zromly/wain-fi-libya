@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>وين في ليبيا؟</title>
-<meta name="description" content="لعبة خرائط عن ليبيا: شوف الصورة، اقرأ التلميح، وحدد المكان على الخريطة. العب بروحك أو مع أصحابك في غرفة بكود."><meta property="og:title" content="وين في ليبيا؟"><meta property="og:description" content="لعبة خرائط عن ليبيا: شوف الصورة، اقرأ التلميح، وحدد المكان على الخريطة. العب بروحك أو مع أصحابك في غرفة بكود."><meta property="og:url" content="https://zromly.github.io/wain-fi-libya/"><meta property="og:image" content="https://zromly.github.io/wain-fi-libya/icon.png"><meta name="theme-color" content="#2a1710"><link rel="icon" href="logo.webp"><link rel="preload" as="image" href="map.webp"><link rel="apple-touch-icon" href="icon.png">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أين في ليبيا؟</title>
+<meta name="description" content="لعبة خرائط عن ليبيا: شاهد الصورة، واقرأ التلميح، وحدّد المكان على الخريطة. العب وحدك أو مع أصدقائك في غرفة برمز."><meta property="og:title" content="أين في ليبيا؟"><meta property="og:description" content="لعبة خرائط عن ليبيا: شاهد الصورة، واقرأ التلميح، وحدّد المكان على الخريطة. العب وحدك أو مع أصدقائك في غرفة برمز."><meta property="og:url" content="https://zromly.github.io/wain-fi-libya/"><meta property="og:image" content="https://zromly.github.io/wain-fi-libya/icon.png"><meta name="theme-color" content="#2a1710"><link rel="icon" href="logo.webp"><link rel="preload" as="image" href="map.webp"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
 <style>
@@ -26,7 +26,7 @@ input{width:100%;margin-bottom:10px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.playing h1{font-size:1.5rem;margin:0}
 #fact{margin:8px 0 14px;line-height:1.6}#fact:empty{display:none}#res{font-weight:700;margin:12px 0 4px}
 #dare,#versus{background:var(--sand);color:var(--ink);border-radius:10px;padding:14px;margin:12px 0;font-weight:700}#dare p{margin:0 0 10px}
-#rank{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--sand);margin:4px 0}#score{margin:0 0 12px}
+#rank{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--sand);margin:4px 0}#score{margin:0}#acc{margin:0 0 12px}
 #wa,.walink{flex:1;text-align:center;background:#1e7d46;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px}
 #link{direction:ltr;margin:10px 0 0}#said{min-height:1.5em;margin:6px 0}
 .drop{animation:drop .35s cubic-bezier(.5,0,.8,.5)}.late{animation:show .25s .35s both}
@@ -47,7 +47,7 @@ button,#wa{transition:transform .12s,filter .12s}@media(hover:hover){button:hove
 #marks text{font-size:9px;font-weight:700;text-anchor:middle;fill:var(--ink);stroke:var(--paper);stroke-width:2.5;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 #cur{display:none;pointer-events:none}#map.keys:focus #cur{display:block}
 #res b{background:var(--sand);color:var(--ink);border-radius:6px;padding:1px 10px;margin-inline-end:4px}#res b.far{background:#f3d3c6}#res b.near{background:#bfe5c9}
-.playing .lb{display:none}.boards ol:empty::after{content:"ما فيش نتايج لسا";opacity:.85}.boards ol:empty{padding:0}
+.playing .lb{display:none}.boards ol:empty::after{content:"لا توجد نتائج بعد";opacity:.85}.boards ol:empty{padding:0}
 dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padding:20px;width:min(340px,calc(100vw - 32px))}dialog::backdrop{background:rgba(34,18,11,.75)}dialog p{margin:0 0 16px;font-weight:700;font-size:1.1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:700px){#start{margin-top:calc(60svh - 90px)}}
@@ -77,78 +77,78 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:14px;padd
 @media(max-height:500px){#start,#start:has(#dare:not([hidden])){margin-top:12px}}
 @media(min-height:501px){#start:has(#dare[hidden]):has(#party[hidden]){margin-top:max(12px,calc(60svh - 60px - clamp(120px,24svh,190px)))}}
 </style></head><body><main>
-<div class="top"><h1><img src="logo.webp" width="600" height="603" alt="وين في ليبيا؟"></h1><div class="tools"><button id="exit" hidden>خروج</button><button id="mute"></button></div></div>
-<dialog id="leave" aria-labelledby="leavetext"><p id="leavetext"></p><div class="row"><button id="stay">كمّل اللعب</button><button id="quit" class="alt">اخرج</button></div></dialog>
-<section id="start"><p>شوف البطاقة، اقرأ التلميح، وحدد المكان على الخريطة.</p>
+<div class="top"><h1><img src="logo.webp" width="600" height="603" alt="أين في ليبيا؟"></h1><div class="tools"><button id="exit" hidden>خروج</button><button id="mute"></button></div></div>
+<dialog id="leave" aria-labelledby="leavetext"><p id="leavetext"></p><div class="row"><button id="stay">أكمل اللعب</button><button id="quit" class="alt">اخرج</button></div></dialog>
+<section id="start"><p>شاهد البطاقة، واقرأ التلميح، وحدّد المكان على الخريطة.</p>
 <label for="name">اسم اللاعب</label><input id="name" maxlength="20">
 <div id="dare" hidden><p id="daretext"></p><div class="row"><button id="accept">اقبل التحدي</button></div></div>
 <div class="row"><button id="easy">رحلة هادئة</button><button id="hard" class="alt">تحدي 15 ثانية</button></div>
-<div id="party"><p>العب مع أصحابك في نفس الوقت</p><div class="row"><button id="mkroom" class="ghost">اعمل غرفة</button><button id="openjoin" class="ghost" aria-expanded="false" aria-controls="joinbox">انضم بكود</button></div>
-<form id="joinbox" hidden><label for="code">كود الغرفة، ستة أرقام</label><div class="row"><input id="code" inputmode="numeric" autocomplete="off" maxlength="9"><button>انضم</button></div></form><p id="partymsg" role="status"></p></div></section>
-<section id="lobby" hidden><h2>كود الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">ابعت الكود في الواتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
-<p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدا اللعب</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
+<div id="party"><p>العب مع أصدقائك في الوقت نفسه</p><div class="row"><button id="mkroom" class="ghost">أنشئ غرفة</button><button id="openjoin" class="ghost" aria-expanded="false" aria-controls="joinbox">انضم برمز</button></div>
+<form id="joinbox" hidden><label for="code">رمز الغرفة، ستة أرقام</label><div class="row"><input id="code" inputmode="numeric" autocomplete="off" maxlength="9"><button>انضم</button></div></form><p id="partymsg" role="status"></p></div></section>
+<section id="lobby" hidden><h2>رمز الغرفة</h2><p id="bigcode"></p><div class="row" id="invite"><a id="wainv" class="walink" target="_blank" rel="noopener">أرسل الرمز عبر واتساب</a><button id="copyinv" class="alt">انسخ الدعوة</button></div><p id="lobbysaid" role="status"></p>
+<p id="lobbynote" role="status"></p><ul class="people" id="lobbylist"></ul><div class="row" id="hostrow"><button id="gonow">ابدأ اللعب</button></div><p><button id="leaveroom" class="ghost">اخرج من الغرفة</button></p></section>
 <section id="game" hidden><div id="status"><span id="count"></span><span id="pts"></span></div><div id="clock"><div id="bar"><div id="time"></div></div><span id="secs"></span></div>
 <div class="post"><div id="pic"></div><p id="clue"></p></div>
 <svg id="map" viewBox="0 0 172 156" tabindex="0" role="application" aria-label="خريطة ليبيا وجيرانها. حرّك المؤشر بالأسهم، ومع Shift يتحرك أسرع، واضغط Enter لتحديد المكان"><image href="map.webp" width="172" height="156"/><path id="around" fill-rule="evenodd" d="M180.9 166L-8.9 166L-8.9 -10L32.7 -10L33.5 -9.2L32.6 -8.5L32.2 -7.9L32.2 -7.3L31.3 -6.6L31.3 -5.7L30.8 -5.3L30.9 -5L29.5 -3.6L28.7 -3.3L28.3 -2.3L27.3 -2.1L26.5 -1.2L25.7 -1.1L24.3 -0.3L23.2 1.3L23.8 3.5L26.1 6L27.5 6.5L29.5 5.9L29.7 7L29.1 7.5L29.7 8.2L31.2 7.6L31.4 7.3L31.2 6.8L31.9 6.6L33 7.5L32.9 9.4L34.7 10.1L33.2 9.9L33.1 10.2L33.6 10.9L35.9 11.1L35.2 10.4L37.7 11.8L38.3 11.9L38.2 11.5L39.6 12.1L43.7 14.5L47.4 14.9L50.5 14.2L51.3 13.8L53 13.9L55 14.9L57.2 15L60.4 15.8L62.9 17.7L65.2 18.4L69.3 19L70.2 19.8L71 21.2L70.9 23.3L72.1 26.3L73.2 28L74.5 29L77 30.1L84.9 31.1L88.7 32L89.6 32.6L93 33.7L93.7 34.4L96.2 35.2L100.2 38.7L103 40.1L105.4 40.2L108.7 38.7L109.8 37.8L112.4 34.7L113.4 32.5L113.4 30.9L112.3 29.1L111.3 25.4L111.5 23.4L112.7 21.2L115 18.8L117.1 17.3L121.5 15.2L124.7 15L126.4 13.6L127.4 13.4L128.8 13.9L131.3 13.4L131.8 14L133 14.1L134.5 15L139.8 16.5L139.8 17.8L140.3 18.2L140 19.1L139.7 18.8L139.6 19.6L140.6 20L141.4 20.9L141.5 20.7L146.3 21.4L147.8 22L147.6 22.3L148.6 22.8L152.6 23L154.3 22.6L156.5 23.2L156.9 23.5L157 24.6L158.1 26.3L158.3 27.7L160.2 28L164 26.9L165.2 26.8L173.2 28.6L174.1 28.5L176.5 29.3L177.3 29.2L177.9 30.5L178.4 30.8L180.9 31.1ZM32.6 5L31.7 6L31.5 5.7L31 6.6L30.8 5.9L30.3 5.7L29.9 6L29.6 5.4L29.7 4.2L30 4L31.4 4ZM32.9 -3.7L32.5 -3.2L31.7 -3.6ZM34.7 -4.3L33.1 -3.8L33.6 -4.6L34 -4.5L34.3 -5.3L34.7 -5.1L34.4 -4.7ZM36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><path id="lines" d="M18.9 40.7L14.6 22.3L8.3 17.7L7.9 14.6L6.1 12.1L2.9 10.7L2.6 8.5L1.4 6.4L0.8 4.4L1.0 2.0L2.1 1.0L3.3 0.6L3.8 -1.1L6.2 -2.3L7.4 -3.5L7.2 -3.8L7.7 -4.5L7.6 -6.0L8.0 -7.7L9.2 -9.4L8.1 -10.0M147.6 166.0L147.6 148.0M156.5 123.0L180.9 123.1M72.5 166.0L74.2 144.0L76.3 139.6L72.7 135.5L72.5 134.1L73.1 133.5L70.3 129.0L69.3 128.1L69.2 123.1L67.5 113.0M40.7 107.8L0.7 134.3L-8.9 143.4"/><path id="land" d="M36.5 11.2L37.2 11.4L37.7 11.9L39.1 12.2L38.2 11.6L39.6 12.2L42 13.8L44 14.7L48.3 15L50.5 14.3L51.3 13.9L53 14L54.9 15L57.2 15.1L58.7 15.6L60.4 15.9L62.9 17.8L64.4 18L65.2 18.5L66.8 18.6L69.3 19L70.2 19.8L70.3 20.4L70.9 21.3L70.9 23.3L72 26.4L73.2 28L74.4 29.1L76.9 30.2L79.7 30.7L83 30.8L84.9 31.2L86.9 31.8L88.7 32.1L89.6 32.7L93 33.8L93.7 34.4L96.2 35.3L97.2 36.4L99.4 38L100.2 38.8L101.3 39.2L102.6 40.1L103.7 40.3L105.4 40.3L106.3 40L108 39L108.7 38.8L109.9 37.9L111.4 36.2L112 35.2L112.5 34.8L113 33.6L113.4 32.5L113.4 30.8L113.1 29.9L112.3 29L111.7 27.4L111.4 25.4L111.6 23.4L112.8 21.2L115 18.9L117.1 17.4L119.2 16.6L121.5 15.3L123.6 15.3L124.7 15.1L126.6 13.6L127.4 13.5L128 13.8L128.8 14L130.8 13.8L131.3 13.5L131.8 14.1L133 14.2L134.5 15.1L139.8 16.6L139.9 16.8L139.7 17.2L139.8 17.8L140.2 18.2L140 19L139.7 18.6L139.6 19.7L140.6 20.1L141.6 21.4L141.5 20.8L142.1 20.8L142.4 21.1L144.8 21.2L147.7 22.1L147.5 22.3L148.5 22.9L152.6 23.1L153.7 22.7L154.3 22.7L156.8 23.5L156.9 23.8L156.9 24.6L157.7 25.6L158 26.4L157.2 27.2L156.9 28.1L155.4 29.2L155.3 29.5L155.6 32.6L156.6 35.1L155.8 38L154.5 39.8L153.9 41.2L153.9 41.6L155 44.1L154.8 45L155.5 46.6L155.4 48L156.3 50.1L156.5 51.2L156.4 143L147.6 143L147.6 148L76.4 108.6L67.5 113L60.7 116.8L55.2 111.8L54.1 111.2L40.7 107.8L37.1 100.3L36.6 99.9L29.6 97.5L29.2 97.5L26.8 98.3L25.5 97.2L24.9 95.5L23.5 94.7L23.4 94.4L23.2 89.7L17.8 81.9L17.6 81.3L18.5 79.8L18.5 79.5L21.8 77.8L22.2 76.5L22.1 76L22.3 74.6L21.6 73.8L20.7 69.9L21 68.8L21.6 67.9L21.3 67.3L21.9 66.8L22.6 64.3L21.2 60.3L21.8 55.1L21.6 51.7L20.2 46.9L19.1 45L16.8 41.8L20.9 39.7L22 39.4L24.9 35.7L25.4 34.6L25.5 33.8L25.3 33.1L25.3 32.2L24.1 28.7L24.2 28.1L25.5 26.2L25.9 25.8L26.9 25.9L27.6 25.6L28.3 24.6L28.5 23.5L28.7 23.3L29.4 23.4L30 23L30.9 21.6L36 19.3L36.9 18.7L37 17.9L36 16.6L36.1 14Z"/><g id="nb"><text class="sea" x="88" y="14">البحر المتوسط</text><text x="22.5" y="16">تونس</text><text transform="translate(9 78) rotate(-90)">الجزائر</text><text x="34" y="133">النيجر</text><text x="95" y="145">تشاد</text><text x="161" y="153.5" style="font-size:7px">السودان</text><text transform="translate(166 78) rotate(90)">مصر</text></g><g id="marks"></g><g id="cur"><circle r="5" fill="none" stroke="#2a1710" stroke-width="1.6"/><path d="M-9 0h6M3 0h6M0-9v6M0 3v6" stroke="#2a1710" stroke-width="1.6"/></g></svg><p id="pos" class="sr" aria-live="polite"></p>
 <div aria-live="polite"><p id="res"></p><p id="fact"></p><div aria-live="off"><p id="livenote"></p><ol class="people" id="standings" hidden></ol></div></div><button id="next" hidden>المكان التالي</button></section>
-<section id="end" hidden><p id="rank"></p><h2 id="score"></h2><p id="versus" hidden></p>
-<div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة ثانية</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
-<div id="sharebox"><p>تحدى صاحبك بنفس الأماكن:</p><div class="row"><a id="wa" target="_blank" rel="noopener">ابعت في الواتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات اللي مريت بيها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
-<div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة وسجّل اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
-<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس، وصورة زليتن مفتّحة شوية. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عن طريق <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. الخضرة في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
+<section id="end" hidden><p id="rank"></p><h2 id="score"></h2><p id="acc"></p><p id="versus" hidden></p>
+<div id="liveend" hidden><p id="place"></p><ol class="people" id="finals"></ol><p id="endnote" role="status"></p><div class="row"><button id="rematch">جولة أخرى</button><button id="leaveend" class="ghost">اخرج من الغرفة</button></div></div>
+<div id="sharebox"><p>تحدَّ صديقك بالأماكن نفسها:</p><div class="row"><a id="wa" target="_blank" rel="noopener">أرسل عبر واتساب</a><button id="copy" class="alt">انسخ الرسالة</button></div><p id="said" role="status"></p><input id="link" readonly hidden aria-label="رسالة التحدي"></div><p>البطاقات التي مررت بها:</p><div id="album"></div><p id="againrow"><button id="again">العب من جديد</button></p></section>
+<div class="lb"><h3>لوحة الترتيب على هذا الجهاز</h3><p id="none" hidden>العب أول جولة ليظهر اسمك هنا.</p><div class="boards" id="boards"><div><h4>رحلة هادئة</h4><ol id="board-easy"></ol></div><div><h4>تحدي 15 ثانية</h4><ol id="board-hard"></ol></div></div>
+<details id="credits"><summary>مصادر الصور والخريطة</summary><p>الصور مقصوصة ومعدّلة المقاس، وصورة زليتن مع زيادة إضاءتها. حدود الخريطة من <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. التضاريس من بيانات USGS (SRTM وGMTED2010) وNOAA (ETOPO1) عبر <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>، وألوان الأرض من NASA Blue Marble. والمساحات الخضراء في الشمال تقريبية.</p><ul id="credlist"></ul></details></div></main><script src="config.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-database-compat.js"></script><script src="net.js"></script><script>
 // الخريطة: 10 وحدات لكل درجة عرض، و8.9 لكل درجة طول (تقريباً نسبة المسافة الحقيقية عند خط 27)
 const P=(lo,la)=>[(lo-7.4)*8.9,(34.3-la)*10],geo=p=>[p.x/8.9+7.4,34.3-p.y/10];
 const dist=(a,b,c,d)=>{const k=Math.PI/180,h=Math.sin((d-b)*k/2)**2+Math.cos(b*k)*Math.cos(d*k)*Math.sin((c-a)*k/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 // رابط التحدي يحفظ ترتيب الأماكن في هذه القائمة: أضف الجديد في الآخر ولا تغيّر الترتيب.
 const L=[
-["طرابلس","فيها السرايا الحمراء",13.19,32.89,"fort","قوس ماركوس أوريليوس الروماني، من القرن الثاني الميلادي، مازال واقف قرب المدينة القديمة."],
-["بنغازي","أكبر مدن الشرق",20.07,32.12,"city","عرفها الإغريق باسم يوسبريدس، وبعدها تسمت برنيق."],
-["غدامس","لؤلؤة الصحراء ببيوتها البيضاء",9.5,30.13,"white","شوارع مدينتها القديمة مسقوفة تحمي من الشمس، وهي في قائمة التراث العالمي من سنة 1986."],
-["لبدة الكبرى","ولد فيها الإمبراطور سيبتيموس سيفيروس",14.29,32.64,"arch","من أكمل المدن الرومانية الباقية، وهي في قائمة التراث العالمي من سنة 1982."],
-["صبراتة","مشهورة بمسرحها الروماني على البحر",12.49,32.8,"theatre","واجهة مسرحها فيها ثلاثة طوابق من الأعمدة."],
-["شحات","فيها آثار قورينا الإغريقية",21.86,32.82,"columns","أسسها إغريق جوا من جزيرة ثيرا، سانتوريني اليوم، في القرن السابع قبل الميلاد."],
-["سوسة","ميناء قورينا القديم، أبولونيا",21.97,32.9,"columns","جزء من مينائها القديم توا غارق تحت البحر."],
-["طلميثة","بطوليمايس الأثرية على الساحل الشرقي",20.95,32.71,"columns","اسمها جاي من البطالمة، وتحت ساحتها صهاريج قديمة كبيرة لتخزين المية."],
-["غات","قريبة من جبال أكاكوس ونقوشها",10.18,24.96,"rocks","رسومات ونقوش أكاكوس القريبة منها عمرها آلاف السنين، وهي في قائمة التراث العالمي من سنة 1985."],
-["الكفرة","واحات في أقصى الجنوب الشرقي",23.31,24.18,"oasis","مزارعها المروية بالرش المحوري تبان من الفضاء كدوائر خضراء وسط الصحراء."],
-["سبها","أكبر مدن فزان",14.43,27.04,"fort","قلعتها فوق تلة تطل على المدينة."],
-["واو الناموس","فوهة بركان حولها بحيرات",17.75,24.92,"volcano","اسمها جاي من الناموس اللي يكثر حول بحيراتها، ورمادها الأسود يبان من الفضاء."],
-["قبرعون","بحيرة وسط رمال أوباري",13.5,26.8,"oasis","ميتها مالحة هلبة، لدرجة إنك تطفو فيها بسهولة."],
-["جرمة","عاصمة حضارة الجرمنت",13.06,26.55,"rocks","الجرمنت حفروا قنوات تحت الأرض، اسمها الفقّارات، باش يوصلوا المية لمزارعهم."],
-["نالوت","فيها قصر قديم لتخزين الحبوب",10.98,31.87,"qasr","قصرها كان مخزن جماعي: كل عيلة تخزن حبوبها وزيتها في غرفة."],
-["كاباو","قصرها من أشهر قصور التخزين في جبل نفوسة",11.33,31.85,"qasr","غرف قصرها مبنية فوق بعضها حول ساحة في الوسط."],
-["غريان","معروفة بالفخار وبيوت الحفر",13.02,32.17,"pot","بيوت الحفر محفورة تحت الأرض، باردة في الصيف ودافية في الشتا."],
-["طبرق","ميناء في أقصى الشرق قرب مصر",23.96,32.08,"city","حصارها في الحرب العالمية الثانية سنة 1941 استمر أكثر من سبعة شهور."],
+["طرابلس","تضم السرايا الحمراء",13.19,32.89,"fort","ما زال قوس ماركوس أوريليوس الروماني، من القرن الثاني الميلادي، قائمًا قرب مدينتها القديمة."],
+["بنغازي","أكبر مدن الشرق الليبي",20.07,32.12,"city","عرفها الإغريق باسم يوسبريدس، ثم سُمّيت برنيق."],
+["غدامس","لؤلؤة الصحراء ببيوتها البيضاء",9.5,30.13,"white","شوارع مدينتها القديمة مسقوفة تقي المارّة حرّ الشمس، وهي مدرجة في قائمة التراث العالمي منذ عام 1986."],
+["لبدة الكبرى","وُلد فيها الإمبراطور سيبتيموس سيفيروس",14.29,32.64,"arch","من أكمل المدن الرومانية الباقية، وهي مدرجة في قائمة التراث العالمي منذ عام 1982."],
+["صبراتة","مشهورة بمسرحها الروماني المطلّ على البحر",12.49,32.8,"theatre","تتكوّن واجهة مسرحها من ثلاثة طوابق من الأعمدة."],
+["شحات","تضم آثار قورينا الإغريقية",21.86,32.82,"columns","أسّسها إغريق قدموا من جزيرة ثيرا، المعروفة اليوم بسانتوريني، في القرن السابع قبل الميلاد."],
+["سوسة","ميناء قورينا القديم، أبولونيا",21.97,32.9,"columns","جزء من مينائها القديم غارق اليوم تحت البحر."],
+["طلميثة","بطوليمايس الأثرية على الساحل الشرقي",20.95,32.71,"columns","اسمها مأخوذ من البطالمة، وتحت ساحتها صهاريج قديمة كبيرة لتخزين المياه."],
+["غات","قريبة من جبال أكاكوس ونقوشها",10.18,24.96,"rocks","يبلغ عمر رسوم أكاكوس ونقوشها القريبة منها آلاف السنين، وهي مدرجة في قائمة التراث العالمي منذ عام 1985."],
+["الكفرة","واحات في أقصى الجنوب الشرقي",23.31,24.18,"oasis","تبدو مزارعها المروية بالرش المحوري من الفضاء دوائر خضراء وسط الصحراء."],
+["سبها","أكبر مدن فزان",14.43,27.04,"fort","تقع قلعتها على تلة تطل على المدينة."],
+["واو الناموس","فوهة بركان تحيط بها بحيرات",17.75,24.92,"volcano","اسمها مأخوذ من الناموس، أي البعوض، الذي يكثر حول بحيراتها، ورمادها الأسود يُرى من الفضاء."],
+["قبرعون","بحيرة وسط رمال أوباري",13.5,26.8,"oasis","مياهها شديدة الملوحة، حتى إن السابح يطفو فيها بسهولة."],
+["جرمة","عاصمة حضارة الجرمنت",13.06,26.55,"rocks","حفر الجرمنت قنوات تحت الأرض، تُسمّى الفقّارات، لإيصال المياه إلى مزارعهم."],
+["نالوت","فيها قصر قديم لتخزين الحبوب",10.98,31.87,"qasr","كان قصرها مخزنًا جماعيًا، تحفظ فيه كل عائلة حبوبها وزيتها في غرفة."],
+["كاباو","قصرها من أشهر قصور التخزين في جبل نفوسة",11.33,31.85,"qasr","غرف قصرها مبنية بعضها فوق بعض حول ساحة في الوسط."],
+["غريان","معروفة بالفخار وبيوت الحفر",13.02,32.17,"pot","بيوت الحفر محفورة تحت الأرض، وهي باردة صيفًا ودافئة شتاءً."],
+["طبرق","ميناء في أقصى الشرق قرب مصر",23.96,32.08,"city","استمر حصارها في الحرب العالمية الثانية عام 1941 أكثر من سبعة أشهر."],
 ["درنة","مدينة الوادي والشلال في الجبل الأخضر",22.64,32.76,"falls","معروفة بالياسمين والزهر."],
-["مصراتة","مدينة تجارية وصناعية على الساحل الغربي",15.09,32.38,"city","فيها مجمع الحديد والصلب، من أكبر المصانع في البلاد."],
-["سرت","في منتصف الساحل تقريباً",16.59,31.21,"city","خليج سرت عرفه الرومان باسم سيرتس الكبير."],
-["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركز للحركة السنوسية في القرن التاسع عشر، وفيها تولد الملك إدريس."],
-["زليتن","بين مصراتة والخمس، وفيها زاوية سيدي عبد السلام الأسمر",14.57,32.47,"city","زاويتها من أشهر مدارس تحفيظ القرآن في البلاد، وعلى اسمها الجامعة الأسمرية."],
-["زوارة","مدينة أمازيغية على البحر قرب الحدود التونسية",12.08,32.93,"city","أهلها يحتفلوا في الصيف بعيد البحر «أوسّو»."],
-["الزاوية","غرب طرابلس، وفيها مصفاة نفط كبيرة",12.73,32.75,"city","مصفاتها بدت تخدم سنة 1974، وطاقتها حوالي 120 ألف برميل في اليوم."],
-["يفرن","مدينة أمازيغية في جبل نفوسة، غرب غريان",12.53,32.06,"qasr","قريب منها، في صفيت، ضريح من زمن الرومان على شكل برج."],
-["قصر الحاج","مخزن حبوب مدوّر عند سفح جبل نفوسة",12.16,32.04,"qasr","فيه حوالي 114 غرفة تخزين، مرصوصة فوق بعضها حول ساحة وحدة."],
-["بني وليد","مدينة ورفلة، جنوب شرق طرابلس",13.98,31.75,"fort","مبنية على حافات وادي كبير معروف بأشجار الزيتون."],
-["قرزة","أضرحة من زمن الرومان وسط الصحراء، غرب خليج سرت",14.55,30.95,"columns","نقوش أضرحتها تصوّر حياة الناس وقتها: الحرث والصيد."],
-["توكرة","توخيرة الإغريقية، على الساحل بين بنغازي وطلميثة",20.58,32.53,"fort","تسمّت أرسينوي في زمن البطالمة، وكانت من آخر حصون البيزنطيين في برقة."],
-["المرج","في سهل خصيب شرق بنغازي، مكان باركي القديمة",20.83,32.49,"city","زلزال سنة 1963 دمّر المدينة القديمة، فتبنت المدينة الجديدة على بعد حوالي 5 كيلو."],
-["قصر ليبيا","قرية في الجبل الأخضر مشهورة بلوحات الفسيفساء",21.4,32.63,"columns","متحفها فيه 50 لوحة فسيفساء من القرن السادس، وحدة منهم تصوّر منارة الإسكندرية."],
-["جسر وادي الكوف","جسر عالي فوق وادي عميق في الجبل الأخضر",21.56,32.69,"arch","صمّمه المهندس الإيطالي ريكاردو موراندي، وطوله 477 متر."],
-["البيضاء","أكبر مدن الجبل الأخضر، جارة شحات",21.76,32.76,"city","في الستينات تبنت فيها مباني حكومية باش تولي عاصمة ليبيا، لكن المشروع ما كملش."],
-["سلنطة","قرية فيها معبد ليبي قديم منحوت في الصخر",21.71,32.59,"rocks","منحوتات معبدها فيها وجوه بشر وثعبان كبير، وكانت داخل كهف طاح سقفه."],
-["رأس الهلال","شلال وغابات قريبة من البحر، بين سوسة ودرنة",22.17,32.88,"falls","شلالها يجري طول السنة، وهذا نادر هلبة في ليبيا."],
-["اجدابيا","مفترق طرق بين بنغازي والواحات، قرب خليج سرت",20.23,30.76,"fort","فيها بقايا قصر فاطمي من القرن العاشر الميلادي."],
-["أوجلة","واحة فيها مسجد عتيق قبابه مخروطية",21.29,29.11,"oasis","مسجدها العتيق فيه 21 قبة من الطين والحجر، وبناه الحالي من القرن الثاني عشر."],
-["بئر حكيم","موقع معركة في الصحراء سنة 1942، جنوب غرب طبرق",23.48,31.59,"fort","صمدت فيها قوات فرنسا الحرة حوالي أسبوعين، وفي باريس جسر على اسمها."],
-["هون","مدينة في واحات الجفرة، وسط البلاد",15.95,29.13,"oasis","فيها مهرجان الخريف السياحي، يتدار كل سنة من 1996."],
+["مصراتة","مدينة تجارية وصناعية على الساحل الغربي",15.09,32.38,"city","تضم مجمع الحديد والصلب، وهو من أكبر المصانع في البلاد."],
+["سرت","في منتصف الساحل تقريبًا",16.59,31.21,"city","عرف الرومان خليج سرت باسم سيرتس الكبير."],
+["الجغبوب","واحة قرب الحدود المصرية، جنوب طبرق",24.52,29.75,"oasis","كانت مركزًا للحركة السنوسية في القرن التاسع عشر، وفيها وُلد الملك إدريس."],
+["زليتن","بين مصراتة والخمس، وفيها زاوية سيدي عبد السلام الأسمر",14.57,32.47,"city","زاويتها من أشهر مدارس تحفيظ القرآن في البلاد، وإلى الأسمر تُنسب الجامعة الأسمرية."],
+["زوارة","مدينة أمازيغية على البحر قرب الحدود التونسية",12.08,32.93,"city","يحتفل أهلها في الصيف بعيد البحر «أوسّو»."],
+["الزاوية","غرب طرابلس، وفيها مصفاة نفط كبيرة",12.73,32.75,"city","بدأت مصفاتها العمل عام 1974، وتبلغ طاقتها نحو 120 ألف برميل يوميًا."],
+["يفرن","مدينة أمازيغية في جبل نفوسة، غرب غريان",12.53,32.06,"qasr","يقع بالقرب منها، في صفيت، ضريح من العهد الروماني على شكل برج."],
+["قصر الحاج","مخزن حبوب دائري عند سفح جبل نفوسة",12.16,32.04,"qasr","يضم نحو 114 غرفة تخزين، مرصوصة بعضها فوق بعض حول ساحة واحدة."],
+["بني وليد","مدينة ورفلة، جنوب شرق طرابلس",13.98,31.75,"fort","بُنيت على حافات وادٍ كبير معروف بأشجار الزيتون."],
+["قرزة","أضرحة من العهد الروماني وسط الصحراء، غرب خليج سرت",14.55,30.95,"columns","تصوّر نقوش أضرحتها حياة الناس آنذاك، مثل الحرث والصيد."],
+["توكرة","توخيرة الإغريقية، على الساحل بين بنغازي وطلميثة",20.58,32.53,"fort","سُمّيت أرسينوي في عهد البطالمة، وكانت من آخر حصون البيزنطيين في برقة."],
+["المرج","في سهل خصيب شرق بنغازي، في موقع باركي القديمة",20.83,32.49,"city","دمّر زلزال عام 1963 المدينة القديمة، فبُنيت المدينة الجديدة على بعد نحو خمسة كيلومترات منها."],
+["قصر ليبيا","قرية في الجبل الأخضر مشهورة بلوحات الفسيفساء",21.4,32.63,"columns","يضم متحفها 50 لوحة فسيفساء من القرن السادس، تصوّر إحداها منارة الإسكندرية."],
+["جسر وادي الكوف","جسر مرتفع فوق وادٍ عميق في الجبل الأخضر",21.56,32.69,"arch","صمّمه المهندس الإيطالي ريكاردو موراندي، ويبلغ طوله 477 مترًا."],
+["البيضاء","أكبر مدن الجبل الأخضر، جارة شحات",21.76,32.76,"city","شُيّدت فيها في الستينيات مبانٍ حكومية لتصبح عاصمة ليبيا، لكن المشروع لم يكتمل."],
+["سلنطة","قرية فيها معبد ليبي قديم منحوت في الصخر",21.71,32.59,"rocks","تضم منحوتات معبدها وجوهًا بشرية وثعبانًا كبيرًا، وكانت داخل كهف انهار سقفه."],
+["رأس الهلال","شلال وغابات قرب البحر، بين سوسة ودرنة",22.17,32.88,"falls","يجري شلالها طوال العام، وهذا نادر جدًا في ليبيا."],
+["اجدابيا","مفترق طرق بين بنغازي والواحات، قرب خليج سرت",20.23,30.76,"fort","تضم بقايا قصر فاطمي من القرن العاشر الميلادي."],
+["أوجلة","واحة فيها مسجد عتيق قبابه مخروطية",21.29,29.11,"oasis","لمسجدها العتيق 21 قبة من الطين والحجر، ويعود بناؤه الحالي إلى القرن الثاني عشر."],
+["بئر حكيم","موقع معركة في الصحراء عام 1942، جنوب غرب طبرق",23.48,31.59,"fort","صمدت فيها قوات فرنسا الحرة نحو أسبوعين، وفي باريس جسر يحمل اسمها."],
+["هون","مدينة في واحات الجفرة، وسط البلاد",15.95,29.13,"oasis","يُقام فيها مهرجان الخريف السياحي كل عام منذ 1996."],
 ["مرزق","عاصمة فزان القديمة، وفيها قلعة ومسجد عتيق",13.92,25.92,"fort","كانت محطة كبيرة على طريق القوافل بين طرابلس وبحيرة تشاد."],
-["أم الماء","بحيرة ضيقة بين النخيل وسط رمال أوباري",13.33,26.71,"oasis","طولها حوالي 800 متر، وهي من مجموعة بحيرات مندرة."],
-["وادي متخندوش","وادي نقوش صخرية قديمة، جنوب غرب جرمة",12.17,25.76,"rocks","فيه نقوش فيلة وزرافات وتماسيح، من زمن كانت فيه الصحراء خضراء."],
-["قوس أفزجار","قوس صخري طبيعي عملاق في جبال أكاكوس",10.63,24.68,"arch","ارتفاعه أكثر من 40 متر، ونحتته عوامل الطبيعة على مر آلاف السنين."],
-["تاجوراء","على البحر شرق طرابلس، وفيها جامع مراد آغا",13.35,32.88,"city","جامعها من القرن السادس عشر، وفيه 48 عمود من مباني أقدم منه."],
-["جبل العوينات","جبل على حدود ليبيا ومصر والسودان",24.9,21.92,"rocks","ارتفاعه حوالي 1900 متر، وفيه نقوش ورسومات صخرية هلبة."],
-["البريقة","ميناء نفط على خليج سرت",19.6,30.39,"city","من مينائها طلعت أول شحنة نفط ليبية للتصدير، سنة 1961."],
-["تمسة","واحة في فزان، على طريق واو الناموس",15.8,26.37,"oasis","الطريق المعبّدة توقف عندها، وبعدها درب صحراوي طويل لواو الناموس."]];
+["أم الماء","بحيرة ضيقة بين النخيل وسط رمال أوباري",13.33,26.71,"oasis","يبلغ طولها نحو 800 متر، وهي من مجموعة بحيرات مندرة."],
+["وادي متخندوش","وادٍ فيه نقوش صخرية قديمة، جنوب غرب جرمة",12.17,25.76,"rocks","فيه نقوش لفيلة وزرافات وتماسيح، من زمن كانت فيه الصحراء خضراء."],
+["قوس أفزجار","قوس صخري طبيعي عملاق في جبال أكاكوس",10.63,24.68,"arch","يزيد ارتفاعه على 40 مترًا، ونحتته عوامل الطبيعة على مرّ آلاف السنين."],
+["تاجوراء","على البحر شرق طرابلس، وفيها جامع مراد آغا",13.35,32.88,"city","يعود جامعها إلى القرن السادس عشر، وفيه 48 عمودًا من مبانٍ أقدم منه."],
+["جبل العوينات","جبل على حدود ليبيا ومصر والسودان",24.9,21.92,"rocks","يبلغ ارتفاعه نحو 1900 متر، وفيه كثير من النقوش والرسوم الصخرية."],
+["البريقة","ميناء نفط على خليج سرت",19.6,30.39,"city","من مينائها صُدّرت أول شحنة نفط ليبية عام 1961."],
+["تمسة","واحة في فزان، على الطريق إلى واو الناموس",15.8,26.37,"oasis","ينتهي عندها الطريق المعبّد، ويبدأ بعدها درب صحراوي طويل إلى واو الناموس."]];
 // صور حقيقية: رقم المكان في L، والملف photos/<رقم>.jpg، ومعاها [المصوّر، الرخصة، رابط الرخصة، صفحة الصورة]. اللي ما عندهاش صورة تطلع برسمتها.
 const PHOTOS={
 0:["Abdulaziz alkeelani", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Red_Castle_of_Tripoli.jpg"],
@@ -222,9 +222,10 @@ const card=t=>`<svg viewBox="0 0 320 140" aria-hidden="true">${R(0,0,320,140,"#b
 const picture=l=>{const n=L.indexOf(l);return PHOTOS[n]?`<img src="photos/${n}.jpg" width="800" height="350" alt="صورة المكان المطلوب">`:card(l[4])};
 $("credlist").replaceChildren(...Object.entries(PHOTOS).map(([n,[artist,lic,licurl,page]])=>{const li=document.createElement("li"),a=(t,h)=>{const e=document.createElement(h?"a":"span");e.textContent=t;if(h){e.href=h;e.target="_blank";e.rel="noopener"}return e};li.append(a(L[n][0],page),"، ",a(artist));if(lic)li.append("، ",a(lic,licurl));return li}));
 const HOME="https://zromly.github.io/wain-fi-libya/"; // عنوان اللعبة المنشورة
+const pts=n=>n+(n%100>2&&n%100<11?" نقاط":" نقطة");
 const N=6; // عدد الأماكن في الجولة
-const RANKS=[[.85,"ولد بلاد"],[.65,"دليل صحراء"],[.35,"رحّال"],[0,"ضيف"]];
-let q=[],i=0,total=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
+const RANKS=[[.85,"ابن البلد"],[.65,"دليل الصحراء"],[.35,"رحّال"],[0,"ضيف"]];
+let q=[],i=0,total=0,acc=0,done=false,player,hard=false,left,timer,screen="start",dare=null,playingDare=null,muted=false,boards={easy:[],hard:[]};
 try{muted=localStorage.getItem("muted")==="1"}catch(e){}
 try{const saved=JSON.parse(localStorage.getItem("lb3")),eight=JSON.parse(localStorage.getItem("lb2"));
 // النتائج القديمة كانت من 8 أماكن: نحوّلوها لنسبة 6 باش المقارنة تكون عادلة
@@ -236,7 +237,7 @@ let audio;
 function tone(notes,type="sine",vol=.12){if(muted)return;try{audio=audio||new AudioContext();audio.resume();
 for(const[f,at,len]of notes){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}}catch(e){}}
 const sound={near:()=>tone([[180,.3,.08],[523,.4,.15],[659,.5,.15],[784,.6,.3]]),mid:()=>tone([[180,.3,.08],[440,.4,.15],[523,.5,.25]]),far:()=>tone([[180,.3,.08],[260,.4,.2],[196,.55,.35]]),late:()=>tone([[220,0,.2],[165,.2,.4]],"triangle"),tick:()=>tone([[880,0,.05]],"square",.03),end:()=>tone([[523,0,.15],[659,.13,.15],[784,.26,.15],[1047,.39,.5]])};
-function showMute(){$("mute").textContent=muted?"شغّل الصوت":"اكتم الصوت"}
+function showMute(){$("mute").textContent=muted?"تشغيل الصوت":"كتم الصوت"}
 
 // رابط التحدي: ‎#c1-e-010203040506-5944‎ = النسخة، الوضع، أرقام الأماكن، النتيجة. الروابط القديمة فيها 8 أماكن ومازالت تخدم.
 const MAX=(h,n)=>n*(h?1150:1000);
@@ -246,19 +247,22 @@ return new Set(ids).size===ids.length&&ids.every(n=>n<L.length)&&score<=MAX(h,id
 function dareBase(){let base=HOME;try{if(self===top&&/^https?:$/.test(location.protocol))base=location.origin+location.pathname}catch(e){}return base}
 function dareLink(){return dareBase()+"#c1-"+(hard?"h":"e")+"-"+q.map(l=>String(L.indexOf(l)).padStart(2,"0")).join("")+"-"+total}
 const mode=h=>h?"تحدي 15 ثانية":"رحلة هادئة";
-function showDare(){dare=readDare();$("dare").hidden=!dare;if(dare)$("daretext").textContent="صاحبك تحداك! جاب "+dare.score+" نقطة في وضع «"+mode(dare.hard)+"». تقدر تغلبه في نفس الأماكن؟"}
+function showDare(){dare=readDare();$("dare").hidden=!dare;if(dare)$("daretext").textContent="تحدّاك صديقك! جمع "+pts(dare.score)+" في وضع «"+mode(dare.hard)+"». هل تستطيع التغلب عليه في الأماكن نفسها؟"}
 
 function show(name){screen=name;for(const k of["start","lobby","game","end"])$(k).hidden=k!==name;document.body.classList.toggle("playing",name==="game");$("exit").hidden=name!=="game";if(name!=="game"&&$("leave").open)$("leave").close()}
 function draw(){const empty=!boards.easy.length&&!boards.hard.length;$("none").hidden=!empty;$("boards").hidden=empty;for(const k in boards)$("board-"+k).replaceChildren(...boards[k].map(b=>{const l=document.createElement("li");l.textContent=b[0]+": "+b[1];return l}))}
-function ask(){done=false;clearInterval(timer);$("count").textContent="مكان "+(i+1)+" من "+q.length;$("pts").textContent=total+" نقطة";$("pic").innerHTML=picture(q[i]);if(i<q.length-1&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="المس الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<q.length-1?"المكان التالي":"شوف النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
+function ask(){done=false;clearInterval(timer);$("count").textContent="المكان "+(i+1)+" من "+q.length;$("pts").textContent=pts(total);$("pic").innerHTML=picture(q[i]);if(i<q.length-1&&PHOTOS[L.indexOf(q[i+1])])new Image().src="photos/"+L.indexOf(q[i+1])+".jpg";$("clue").textContent=q[i][1];$("marks").innerHTML="";$("res").textContent="حدّد المكان على الخريطة";$("fact").textContent="";$("next").hidden=true;$("next").textContent=i<q.length-1?"المكان التالي":"شاهد النتيجة";$("clock").hidden=!hard;$("game").classList.remove("done");$("pos").textContent="";scrollTo(0,0);if(keys)focusMap();
 if(hard&&!live){left=150;clock();timer=setInterval(()=>{left--;clock();if(left<=0)answer(null);else if(left<=50&&left%10===0)sound.tick()},100)}}
 function clock(){$("time").style.width=left/1.5+"%";$("secs").textContent=Math.ceil(left/10)+" ث";$("clock").classList.toggle("hurry",left<=50)}
 const pinAt=p=>`<g class="drop"><path transform="translate(${p.x} ${p.y})" d="M0 0C-1.5-4-4-5.500-4-8.500a4 4 0 0 1 8 0C4-5.500 1.500-4 0 0z" fill="#a8431f" stroke="#fff" stroke-width=".6"/><circle cx="${p.x}" cy="${p.y-8.5}" r="1.400" fill="#fff"/></g>`;
+// الدقة: لين 15 كم 100%، وبعدها تنقص لين 0% عند 500 كم. النقاط ماشية معاها: كل 1% بـ10 نقاط.
+const accuracy=()=>Math.floor(acc/q.length/10);
+const nearness=km=>Math.min(1000,Math.max(0,Math.round((500-km)/.485)));
 function answer(p){if(done)return;if(live&&!live.open)return lockPick(p);done=true;clearInterval(timer);const[n,,lo,la,,fact]=q[i],[x,y]=P(lo,la);let s=0,word="انتهى الوقت",cls="far",msg="";
 let m=`<circle ${p?'class="late"':""} cx="${x}" cy="${y}" r="3" fill="#1e7d46" stroke="#fff"/>`;
-if(p){const km=Math.round(dist(...geo(p),lo,la));s=Math.max(0,1000-km*2);if(hard)s+=Math.round(left*s/1000);msg="بعدت تقريباً "+km+" كم، ";cls=km<=60?"near":km<=250?"mid":"far";word={near:"ممتاز!",mid:"قريب",far:"بعيد"}[cls];sound[cls]();
+if(p){const km=Math.round(dist(...geo(p),lo,la));s=nearness(km);const pct=Math.floor(s/10);acc+=s;if(hard)s+=Math.round(left*s/1000);msg="على بعد نحو "+km+" كم، ";cls=pct>=90?"near":pct>=50?"mid":"far";word=pct?"دقتك "+pct+"%":"بعيد";sound[cls]();
 m=`<line class="late" x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}" stroke="#0f3a4a" stroke-dasharray="2"/>`+m+pinAt(p)}else sound.late();
-total+=s;$("marks").innerHTML=m;label(n,x,y,p);$("game").classList.add("done");$("pts").textContent=total+" نقطة";const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);$("fact").textContent=fact;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
+total+=s;$("marks").innerHTML=m;label(n,x,y,p);$("game").classList.add("done");$("pts").textContent=pts(total);const b=document.createElement("b");b.className=cls;b.textContent=word;$("res").replaceChildren(b," "+n+"، "+msg+"+"+s);$("fact").textContent=fact;if(live)return;$("next").hidden=false;$("next").scrollIntoView({block:"nearest"});if(keys)$("next").focus()}
 // اسم المكان جنب النقطة: أول موضع داخل الخريطة ما يغطيش الدبوس
 function label(n,x,y,p){const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.textContent=n;if(p)t.setAttribute("class","late");$("marks").append(t);
 const w=t.getBBox().width/2+1.5,mx=Math.min(171.5-w,Math.max(w+.5,x)),spots=[[mx,y+12],[mx,y-6],[x+w+5,y+3],[x-w-5,y+3]];
@@ -268,17 +272,17 @@ const[cx,cy]=spots.find(free)||spots[0];t.setAttribute("x",cx);t.setAttribute("y
 let keys=false,cur={x:80,y:70};
 function focusMap(){$("map").classList.add("keys");moveCur(0,0);$("map").focus({preventScroll:true})}
 function moveCur(dx,dy){cur={x:Math.min(170,Math.max(2,cur.x+dx)),y:Math.min(154,Math.max(2,cur.y+dy))};$("cur").setAttribute("transform",`translate(${cur.x} ${cur.y})`)}
-function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=0;show("game");ask();scrollTo(0,0)}
+function start(h,d=null){hard=h;playingDare=d;player=$("name").value.trim()||"لاعب";try{localStorage.setItem("name",$("name").value.trim())}catch(e){}q=d?d.ids.map(n=>L[n]):[...L].sort(()=>Math.random()-.5).slice(0,N);i=total=acc=0;show("game");ask();scrollTo(0,0)}
 function finish(){
 // جولات التحدي ما تدخلش لوحة الترتيب، لأن أماكنها معروفة وممكن تتعاود
 if(!playingDare){const k=hard?"hard":"easy";boards[k].push([player,total]);boards[k].sort((a,b)=>b[1]-a[1]);boards[k]=boards[k].slice(0,10);try{localStorage.setItem("lb3",JSON.stringify(boards))}catch(e){}draw()}
 sound.end();results();scrollTo(0,0)}
 function results(){const rank=RANKS.find(r=>total>=r[0]*MAX(hard,q.length))[1];
-$("rank").textContent=rank;$("score").textContent="مجموعك "+total+" نقطة";
-$("liveend").hidden=!live;$("sharebox").hidden=$("againrow").hidden=!!live;$("versus").hidden=!playingDare;if(playingDare){const d=total-playingDare.score;$("versus").textContent=(d>0?"غلبت صاحبك بفرق "+d+" نقطة!":d<0?"صاحبك غلبك بفرق "+-d+" نقطة.":"تعادل! نفس نتيجة صاحبك.")+" نتيجته "+playingDare.score+"."}
+$("rank").textContent=rank;$("score").textContent="مجموعك "+pts(total);$("acc").textContent="متوسط دقتك "+accuracy()+"%";
+$("liveend").hidden=!live;$("sharebox").hidden=$("againrow").hidden=!!live;$("versus").hidden=!playingDare;if(playingDare){const d=total-playingDare.score;$("versus").textContent=(d>0?"تغلبت على صديقك بفارق "+pts(d)+"!":d<0?"تغلب عليك صديقك بفارق "+pts(-d)+".":"تعادلتما! حصلتما على النتيجة نفسها.")+" نتيجته "+playingDare.score+"."}
 $("wa").href="https://wa.me/?text="+encodeURIComponent(message(rank));$("said").textContent="";$("link").hidden=true;$("link").value=message(rank);
 $("album").innerHTML=q.map(l=>`<div class="post">${picture(l).replace("صورة المكان المطلوب",l[0])}<p>${l[0]}</p></div>`).join("");show("end")}
-const message=rank=>"جبت "+total+" نقطة في لعبة «وين في ليبيا؟» ولقبي «"+rank+"». تقدر تغلبني في نفس الأماكن؟ "+dareLink();
+const message=rank=>"جمعت "+pts(total)+" بدقة "+accuracy()+"% في لعبة «أين في ليبيا؟» ولقبي «"+rank+"». هل تستطيع التغلب عليّ في الأماكن نفسها؟ "+dareLink();
 
 $("easy").onclick=()=>start(false);$("hard").onclick=()=>start(true);$("accept").onclick=()=>start(dare.hard,dare);
 $("map").onclick=e=>answer(new DOMPoint(e.clientX,e.clientY).matrixTransform($("map").getScreenCTM().inverse()));
@@ -287,10 +291,10 @@ if(d&&!done){e.preventDefault();$("map").classList.add("keys");moveCur(d[0]*k,d[
 else if((e.key==="Enter"||e.key===" ")&&!e.repeat&&!done){e.preventDefault();$("map").classList.contains("keys")?answer({...cur}):focusMap()}};
 addEventListener("keydown",e=>{if(["Tab","Enter"," "].includes(e.key)||e.key.startsWith("Arrow"))keys=true},true);
 addEventListener("pointerdown",()=>{keys=false;$("map").classList.remove("keys")},true);
-$("exit").onclick=()=>{$("leavetext").textContent=live?"تبي تخرج من الغرفة؟ أصحابك يكمّلوا بلاش بيك.":"تبي تخرج من الجولة؟ نقاطها ما تنحسبش.";$("leave").showModal()};$("stay").onclick=()=>$("leave").close();
+$("exit").onclick=()=>{$("leavetext").textContent=live?"هل تريد الخروج من الغرفة؟ سيكمل أصدقاؤك الجولة من دونك.":"هل تريد الخروج من الجولة؟ لن تُحتسب نقاطها.";$("leave").showModal()};$("stay").onclick=()=>$("leave").close();
 $("quit").onclick=()=>{leaveRoom();clearInterval(timer);done=true;show("start");scrollTo(0,0)};
 $("next").onclick=()=>{if(++i<q.length)ask();else finish()};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").value);$("said").textContent="انسخت الرسالة، الصقها وين تبي."}catch(e){$("link").hidden=false;$("link").focus();$("link").select();$("said").textContent="انسخ الرسالة من هنا:"}};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").value);$("said").textContent="نُسخت الرسالة. الصقها حيث تشاء."}catch(e){$("link").hidden=false;$("link").focus();$("link").select();$("said").textContent="انسخ الرسالة من هنا:"}};
 $("mute").onclick=()=>{muted=!muted;try{localStorage.setItem("muted",muted?"1":"0")}catch(e){}showMute();sound.mid()};
 $("again").onclick=()=>{if(location.hash)location.hash="";showDare();show("start");scrollTo(0,0)};
 addEventListener("hashchange",()=>{if(live)return;showCode();showDare();if(dare){clearInterval(timer);show("start")}});
@@ -302,13 +306,13 @@ const ROUND=15000,REVEAL=5000,CYCLE=ROUND+REVEAL;
 let live=null,connecting=false;
 const digits=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"").slice(0,6);
 const sleep=ms=>new Promise(f=>setTimeout(f,ms));
-const MSG={off:"ما قدرناش نتصلوا بخدمة الغرف. تأكد من النت وجرّب مرة ثانية. تقدر تلعب بروحك عادي.",none:"ما لقيناش غرفة بالكود هذا. تأكد من الأرقام، وإن المضيف مزال فاتح الغرفة.",code:"الكود لازم يكون ستة أرقام.",net:"صارت مشكلة في الاتصال. جرّب مرة ثانية."};
+const MSG={off:"تعذّر الاتصال بخدمة الغرف. تحقّق من الإنترنت وحاول مرة أخرى. يمكنك اللعب وحدك الآن.",none:"لم نجد غرفة بهذا الرمز. تحقّق من الأرقام، ومن أن المضيف ما زال في الغرفة.",code:"يجب أن يتكوّن الرمز من ستة أرقام.",net:"حدثت مشكلة في الاتصال. حاول مرة أخرى."};
 const say=t=>$("partymsg").textContent=t;
 const send=patch=>live&&live.ch.presence(patch).catch(()=>{});
 const okState=t=>t&&Number.isInteger(t.g)&&Number.isInteger(t.r)&&t.r>=0&&t.r<=N&&Array.isArray(t.ids)&&t.ids.length===N&&new Set(t.ids).size===N&&t.ids.every(n=>Number.isInteger(n)&&n>=0&&n<L.length);
 
 async function enterRoom(host,code){if(connecting||live)return;if(!host&&code.length!==6)return say(MSG.code);
-connecting=true;say("نتصلوا بالغرفة...");let ch;try{
+connecting=true;say("جارٍ الاتصال بالغرفة...");let ch;try{
 const room=await Promise.race([Promise.resolve(window.libyaRoom||window.claude?.use?.("room")).catch(()=>null),sleep(12000)]);if(!room)throw{code:"off"};
 if(host)code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
 ch=await room.join("libya-"+code);
@@ -323,8 +327,8 @@ live.lobbyTimer=setInterval(lobbyTick,200);
 $("bigcode").textContent=code.slice(0,3)+" "+code.slice(3);$("lobbysaid").textContent="";$("wainv").href="https://wa.me/?text="+encodeURIComponent(invite());say("");show("lobby");scrollTo(0,0);sync()
 }catch(e){ch?.leave().catch(()=>{});live=null;const c=e?.code;say(MSG[c]||(["not_granted","not_permitted","revoked","capability_disabled","capability_removed"].includes(c)?MSG.off:MSG.net))}finally{connecting=false}}
 function leaveRoom(){if(!live)return;const l=live;live=null;clearInterval(l.lobbyTimer);clearInterval(l.timer);l.offs.forEach(f=>f());l.ch.leave().catch(()=>{})}
-const invite=()=>"تعال العب معاي مباشر في لعبة «وين في ليبيا؟». كود الغرفة: "+live.code+" "+dareBase()+"#r-"+live.code;
-function showCode(){const m=/^#r-(\d{6})$/.exec(location.hash);if(m){openJoin(true);$("code").value=m[1];say("صاحبك عازمك لغرفته. اكتب اسمك واضغط انضم.")}}
+const invite=()=>"العب معي مباشرة في لعبة «أين في ليبيا؟». رمز الغرفة: "+live.code+" "+dareBase()+"#r-"+live.code;
+function showCode(){const m=/^#r-(\d{6})$/.exec(location.hash);if(m){openJoin(true);$("code").value=m[1];say("دعاك صديقك إلى غرفته. اكتب اسمك ثم اضغط «انضم».")}}
 function openJoin(on){$("joinbox").hidden=!on;$("openjoin").setAttribute("aria-expanded",on)}
 
 // وصلت حالة جديدة من الغرفة
@@ -344,7 +348,7 @@ function hostBegin(){if(!live?.host||!others().length)return;const ids=[...L.key
 liveStart(live.g+1,ids.slice(0,N),0)}
 function liveStart(g,ids,r){clearInterval(live.timer);Object.assign(live,{g,ids,t0:Date.now()-r*CYCLE,at:"",pick:null,open:false});
 for(const[k,v]of live.people)if(!v.here)live.people.delete(k);
-hard=true;playingDare=null;total=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
+hard=true;playingDare=null;total=acc=0;q=ids.map(n=>L[n]);i=r;if($("leave").open)$("leave").close();
 send(live.host?{g,total:0,lock:-1,st:{g,ids,r}}:{g,total:0,lock:-1});show("game");live.timer=setInterval(liveTick,100);liveTick()}
 function liveTick(){if(!live||live.t0===null)return;const el=Date.now()-live.t0,k=Math.min(N,Math.floor(el/CYCLE)),showing=k<N&&el%CYCLE>=ROUND,at=k+(showing?"r":"p");
 if(at!==live.at){const before=live.at;live.at=at;if(before.endsWith("p"))reveal();
@@ -352,20 +356,20 @@ if(k===N)return liveEnd();
 if(!showing||before!==k+"p"){i=k;live.pick=null;live.open=false;ask();if(live.host)send({st:{g:live.g,ids:live.ids,r:k}});if(showing)reveal()}
 paint()}
 if(!showing){const was=Math.ceil(left/10);left=Math.ceil((ROUND-el%CYCLE)/100);clock();const now=Math.ceil(left/10);if(now!==was&&now<=5&&!done)sound.tick()}
-else $("livenote").textContent=(k<N-1?"المكان الجاي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
-function lockPick(p){done=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p);$("res").textContent="انحفظ اختيارك، نستنوا الوقت يكمل";tone([[180,.3,.08]]);send({lock:i});paint()}
+else $("livenote").textContent=(k<N-1?"المكان التالي بعد ":"النتيجة بعد ")+Math.ceil((CYCLE-el%CYCLE)/1000)}
+function lockPick(p){done=true;live.pick={x:p.x,y:p.y,left};$("marks").innerHTML=pinAt(p);$("res").textContent="حُفظ اختيارك. ننتظر انتهاء الوقت";tone([[180,.3,.08]]);send({lock:i});paint()}
 function reveal(){live.open=true;done=false;left=live.pick?live.pick.left:0;answer(live.pick);const me=[...live.people.values()].find(p=>p.me);if(me){me.total=total;me.g=live.g}send({total});paint();$("standings").scrollIntoView({block:"nearest"})}
 function liveEnd(){clearInterval(live.timer);live.t0=null;if(live.host)send({st:{g:live.g,ids:live.ids,r:N}});sound.end();results();paint();scrollTo(0,0)}
 
-function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?p.total+" نقطة":"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
-function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"الاتصال مقطوع، نحاولوا نرجعوا. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
+function people(el,list,points){el.replaceChildren(...list.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p.name+(p.me?" (أنت)":"")+(p.here?"":" (خرج)");b.textContent=points?pts(p.total):"";if(p.me)li.className="me";if(!p.here)li.classList.add("gone");li.append(a,b);return li}))}
+function paint(){if(!live)return;const all=[...live.people.values()],n=others().length,off=live.online?"":"انقطع الاتصال. نحاول الاتصال من جديد. ",gone=!live.host&&live.bossGone&&Date.now()-live.bossGone>4000;
 if(screen==="lobby"){people($("lobbylist"),all.filter(p=>p.here),false);$("hostrow").hidden=!live.host;$("invite").hidden=!live.host;$("gonow").disabled=!n;
-$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"في الغرفة معاك توا: "+n+". اضغط «ابدا اللعب» وقت ما تجهزوا.":"نستنوا أصحابك ينضمّوا. أنت اللي تبدا اللعب لما يدخلوا."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":"+N)?"الجولة ماشية. تدخل معاهم من المكان الجاي.":"أنت في الغرفة. نستنوا المضيف يبدا.")}
+$("lobbynote").textContent=off+(gone?"المضيف خرج من الغرفة.":live.host?(n?"معك في الغرفة الآن: "+n+". اضغط «ابدأ اللعب» عندما تستعدون.":"ننتظر انضمام أصدقائك. ستبدأ أنت اللعب بعد دخولهم."):live.seen&&live.seen!=="-"&&!live.seen.endsWith(":"+N)?"الجولة جارية. ستنضم إليهم من المكان التالي.":"أنت في الغرفة. ننتظر أن يبدأ المضيف.")}
 const rank=all.filter(p=>p.g===live.g).sort((a,b)=>b.total-a.total);
-if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"جاوبوا "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
+if(screen==="game"){$("standings").hidden=!live.open;if(live.open)people($("standings"),rank,true);else{const on=rank.filter(p=>p.here);$("livenote").textContent=off+"أجاب "+on.filter(p=>p.lock===i||p.me&&live.pick).length+" من "+on.length}}
 if(screen==="end"){people($("finals"),rank,true);const place=1+rank.filter(p=>!p.me&&p.total>total).length,tie=rank.some(p=>!p.me&&p.total===total);
-$("place").textContent=place===1?(tie?"تعادل على المركز الأول!":rank.length>1?"مبروك، فزت!":"كمّلت الجولة."):"مركزك "+place+" من "+rank.length;
-$("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent=off+(live.host?(n?"في الغرفة معاك توا: "+n:"ما بقاش حد في الغرفة."):gone?"المضيف خرج من الغرفة.":"لو المضيف بدا جولة ثانية، تدخلها بروحك.")}}
+$("place").textContent=place===1?(tie?"تعادل على المركز الأول!":rank.length>1?"مبارك، فزت!":"أكملت الجولة."):"مركزك "+place+" من "+rank.length;
+$("rematch").hidden=!live.host;$("rematch").disabled=!n;$("endnote").textContent=off+(live.host?(n?"معك في الغرفة الآن: "+n:"لم يبقَ أحد في الغرفة."):gone?"المضيف خرج من الغرفة.":"إذا بدأ المضيف جولة أخرى فستدخلها تلقائيًا.")}}
 
 // بدون رابط قاعدة بيانات في config.js ما فيش غرف، فنخفوا أزرارها
 if(!window.libyaRoom)$("party").hidden=true;
@@ -373,14 +377,14 @@ $("mkroom").onclick=()=>enterRoom(true);$("openjoin").onclick=()=>{openJoin($("j
 $("joinbox").onsubmit=e=>{e.preventDefault();$("code").value=digits($("code").value);enterRoom(false,$("code").value)};
 $("gonow").onclick=$("rematch").onclick=hostBegin;
 $("leaveroom").onclick=$("leaveend").onclick=()=>{leaveRoom();say("");show("start");scrollTo(0,0)};
-$("copyinv").onclick=async()=>{try{await navigator.clipboard.writeText(invite());$("lobbysaid").textContent="انسخت الدعوة."}catch(e){$("lobbysaid").textContent="ما قدرناش ننسخوا. اقرا الكود لأصحابك: "+live.code}};
+$("copyinv").onclick=async()=>{try{await navigator.clipboard.writeText(invite());$("lobbysaid").textContent="نُسخت الدعوة."}catch(e){$("lobbysaid").textContent="تعذّر النسخ. أخبر أصدقاءك بالرمز: "+live.code}};
 setInterval(()=>{if(live&&live.bossGone&&screen!=="game")paint()},1000);
 
 // لو تحدثت الصفحة واللاعب في نص الجولة، يكمل من وين وقف
 const hot=window.claude?.hot;
-hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,done,hard,playingDare}));
+hot?.snapshot(()=>({name:$("name").value,screen:live?"start":screen,ids:q.map(l=>L.indexOf(l)),i,total,acc,done,hard,playingDare}));
 function boot(d){d=d||{};showMute();draw();showDare();showCode();try{$("name").value=localStorage.getItem("name")||""}catch(e){}if(d.name)$("name").value=d.name;
-if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
+if([N,8].includes(d.ids?.length)&&d.screen!=="start"){q=d.ids.map(n=>L[n]);({i,total,acc=0,hard,playingDare}=d);player=d.name?.trim()||"لاعب";
 if(d.screen==="end")results();else if(d.done&&++i>=q.length)finish();else{show("game");ask()}}else show("start")}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
